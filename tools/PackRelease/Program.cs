@@ -12,7 +12,7 @@
 
 using Microsoft.NET.HostModel.AppHost;
 
-const string AppDll = "DollMI.App.dll";
+const string AppDll = "EpiphyllumModLoader.App.dll";
 
 // The bundled host, by the name the app looks for at the durable root (MigotoHost.HostDir). Kept at the
 // release root rather than under app\ — see the header.
@@ -25,7 +25,7 @@ if (args.Length is < 2 or > 3)
 }
 string pubDir = Path.GetFullPath(args[0]);
 string outDir = Path.GetFullPath(args[1]);
-string exeName = args.Length > 2 ? args[2] : "DollMI.exe";
+string exeName = args.Length > 2 ? args[2] : "Epiphyllum Mod Loader.exe";
 
 if (!File.Exists(Path.Combine(pubDir, AppDll)))
 {

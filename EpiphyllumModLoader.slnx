@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EpiphyllumModLoader.App/EpiphyllumModLoader.App.csproj" />
+    <Project Path="src/EpiphyllumModLoader.Core/EpiphyllumModLoader.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EpiphyllumModLoader.Core.Tests/EpiphyllumModLoader.Core.Tests.csproj" />
+  </Folder>
+</Solution>

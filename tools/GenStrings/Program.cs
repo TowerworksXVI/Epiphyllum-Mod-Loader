@@ -1,5 +1,5 @@
 // Generates a string catalog's accessor class from its neutral resx: one property per entry without
-// holes, one method per entry with holes, each reading through DollMI.Core.Text.Catalog. The output is
+// holes, one method per entry with holes, each reading through EpiphyllumModLoader.Core.Text.Catalog. The output is
 // committed, so it is deterministic: members sorted by key, LF line endings, no timestamps.
 //
 //   usage: dotnet run --project tools/GenStrings -- <resx> <output .cs> <namespace> <class> <resource base name>
@@ -8,7 +8,7 @@
 // not stops the run before the output is touched, naming the key.
 
 using System.Text;
-using DollMI.Tools.GenStrings;
+using EpiphyllumModLoader.Tools.GenStrings;
 
 if (args.Length != 5)
 {

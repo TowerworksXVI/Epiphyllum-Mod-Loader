@@ -1,10 +1,13 @@
-# DollMI
+# Epiphyllum Mod Loader
 
 A mod manager for **Girls' Frontline 2: Exilium**. Drop in a 3DMigoto mod, switch it on, launch the
-game. DollMI includes its own copy of 3DMigoto, already set up for GFL2, so there is nothing else to
+game. Epiphyllum Mod Loader includes its own copy of 3DMigoto, already set up for GFL2, so there is nothing else to
 install.
 
-Mods live beside the app, not inside the game. DollMI leaves the game install alone, apart from its
+Epiphyllum Mod Loader was called DollMI through version 0.2.0. If you are updating from it, see
+[From DollMI](USAGE.md#from-dollmi).
+
+Mods live beside the app, not inside the game. Epiphyllum Mod Loader leaves the game install alone, apart from its
 GPU skinning setting when you change it.
 
 **New here? The [usage guide](USAGE.md) goes from extracting the zip to seeing a mod in game.**
@@ -22,7 +25,7 @@ else made for 3DMigoto in GFL2.
 name and an optional character.
 
 New mods start **off**, so nothing changes in game until you switch them on. If a mod with the same
-name is already in the library, DollMI asks before replacing it with the new version, and the new
+name is already in the library, Epiphyllum Mod Loader asks before replacing it with the new version, and the new
 version keeps the old one's on/off state. Hold Shift while dropping to replace without being asked.
 
 ### Switch it on
@@ -31,7 +34,8 @@ version keeps the old one's on/off state. Hold Shift while dropping to replace w
 of its folder name, the usual 3DMigoto convention, so you can see the state in Explorer too.
 
 Press **F10** in game to reload mods without restarting. A mod you switch on or off while the game is
-running changes at the next F10. **F6** turns every mod off, and back on.
+running changes at the next F10. **F6** turns every mod off, and back on. **F1** shows these keys
+in game, along with the numpad keys of 3DMigoto's hunting mode.
 
 ### Launch
 
@@ -40,7 +44,7 @@ game from here rather than from Steam: 3DMigoto can't attach to a game that is a
 Windows asks for administrator rights for the loader. The game itself starts through Steam if that is
 where it is installed.
 
-While a game DollMI launched is running, the button stays off. When it's off for any other reason,
+While a game Epiphyllum Mod Loader launched is running, the button stays off. When it's off for any other reason,
 hovering over it says why.
 
 ### The rest
@@ -51,22 +55,31 @@ hovering over it says why.
   one, **Reveal folder**, and **Delete**.
 - **Delete** removes the mod's folder. Deleting an active mod is allowed and asks first;
   shift-clicking a card's Delete skips the question.
-- **Settings** holds the language, the game folder, the 3DMigoto switches, **GPU skinning**, **Copy
-  diagnostics** (a summary to paste when asking for help, with your account name and personal paths
-  removed) and the version.
-- DollMI is in English and Simplified Chinese. It follows your Windows display language until you
+- **Settings** holds the language, the game folder, the 3DMigoto switches, the **3DMigoto build**,
+  **GPU skinning**, **Copy diagnostics** (a summary to paste when asking for help, with your account
+  name and personal paths removed) and the version.
+- Epiphyllum Mod Loader is in English and Simplified Chinese. It follows your Windows display language until you
   pick one in **Settings → Language**.
 
 ### GPU skinning
 
-Some mods need the game's GPU skinning setting on. When you add one while it is off, DollMI asks
-whether to turn it on; **Settings → GPU skinning** turns it on or off at any time. The game must be
-closed to change it, and DollMI saves a copy of the game's settings file in `backups\` before every
-change. A game update can turn the setting back off.
+Some mods need the game's GPU skinning setting on. While it is off, Epiphyllum Mod Loader asks whether to turn it
+on once at startup, and again when you add one of those mods; **Settings → GPU skinning** turns it on or off at any time. The game must be
+closed to change it, and Epiphyllum Mod Loader saves a copy of the game's settings file in `backups\` before every
+change. A game update can turn the setting back off. If you turned it on in Epiphyllum Mod Loader, Epiphyllum Mod Loader
+turns it on again the next time it starts or launches the game, and says so.
+
+### Update 3DMigoto
+
+**Settings → 3DMigoto build** shows the build that is installed and the GitHub repository it updates
+from. **Update** downloads that repository's latest release and replaces the bundled 3DMigoto with it.
+The repository starts as [XXMI-Libs-Package](https://github.com/SpectrumQT/XXMI-Libs-Package) and can
+be changed to another 3DMigoto fork. A release that doesn't hold a 3DMigoto build is refused, and your
+mods are kept. See [Updating 3DMigoto](USAGE.md#updating-3dmigoto).
 
 ### Mod metadata
 
-A mod can include a `gf2mod.json` beside its `mod.ini`, and DollMI shows what it says. Every field is
+A mod can include a `gf2mod.json` beside its `mod.ini`, and Epiphyllum Mod Loader shows what it says. Every field is
 optional; a mod without one is listed by its folder name.
 
 ```json
@@ -82,8 +95,9 @@ optional; a mod without one is listed by its folder name.
 }
 ```
 
-`requires_gpu_skinning` tells DollMI the mod needs the game's GPU skinning on. Leave it out when the
-mod works either way.
+`requires_gpu_skinning` tells Epiphyllum Mod Loader whether the mod needs the game's GPU skinning on: `true` if it
+does, `false` if it works either way. When it is left out, Epiphyllum Mod Loader reads the mod's ini files for
+signs that it does: a resized vertex buffer, weights of the mod's own, or a stream-output pass.
 
 `preview` names an image at the root of the mod's own folder. 3DMigoto ignores the image, so it's
 safe to include.
@@ -99,26 +113,26 @@ You don't need to install 3DMigoto or .NET separately.
 
 ## Install
 
-Download the release zip, extract it anywhere, and run `DollMI.exe`.
+Download the release zip, extract it anywhere, and run `Epiphyllum Mod Loader.exe`.
 
 The folder looks like this:
 
 ```
-DollMI.exe        the app
-app\              its assemblies — nothing in here is yours
-3dmigoto\         the bundled 3DMigoto
-  Mods\           your mod library
-app_config.json   your settings, written on first change
-library.json      when each mod was added, for the recently added sort
-backups\          the game's settings file as it was before each GPU skinning change
+Epiphyllum Mod Loader.exe   the app
+app\                        its assemblies — nothing in here is yours
+3dmigoto\                   the bundled 3DMigoto
+  Mods\                     your mod library
+app_config.json             your settings, written on first change
+library.json                when each mod was added, for the recently added sort
+backups\                    the game's settings file as it was before each GPU skinning change
 ```
 
 Your mods and settings are kept in this folder, so you can move it anywhere as one piece. See
-[Updating DollMI](USAGE.md#updating-dollmi) for update steps.
+[Updating Epiphyllum Mod Loader](USAGE.md#updating-epiphyllum-mod-loader) for update steps.
 
 ## Known limits
 
-- **One mod per character at a time.** Two mods that change the same meshes conflict, and DollMI
+- **One mod per character at a time.** Two mods that change the same meshes conflict, and Epiphyllum Mod Loader
   doesn't pick a winner. Switch one off.
 - **Mods are built against a game version.** A game update can leave a mod pointing at geometry that
   no longer matches, and it will quietly stop showing. Rebuild it, or ask whoever built it to.
@@ -140,8 +154,9 @@ The app is MIT. See [LICENSE](LICENSE).
 
 The bundled 3DMigoto in `3dmigoto\` (`host\` in this repository) is **not** ours and is **not** MIT:
 the loader and proxy DLL are GPL v3, copied byte-identical from official upstream releases, and
-Microsoft's HLSL compiler is included under Microsoft's redistribution terms. Per-file sources,
-licenses, and hashes are in [host/NOTICE.md](host/NOTICE.md) and `host/LICENSE.GPL.txt`.
+Microsoft's HLSL compiler and OpenMP runtime are included under Microsoft's redistribution terms. Per-file sources,
+licenses, and hashes are in [host/NOTICE.md](host/NOTICE.md) and `host/LICENSE.GPL.txt`. A build
+installed with **Update** comes from the repository you chose, under that project's own license.
 
 Everything else redistributed in the release is listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

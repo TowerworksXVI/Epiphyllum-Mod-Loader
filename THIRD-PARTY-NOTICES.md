@@ -1,12 +1,12 @@
 # Third-party notices
 
-DollMI is distributed under the MIT license (see `LICENSE`). It redistributes the components listed
+Epiphyllum Mod Loader is distributed under the MIT license (see `LICENSE`). It redistributes the components listed
 below. Each remains under its own license and copyright.
 
-Package versions are the ones pinned in `src/DollMI.App/DollMI.App.csproj` at the time of the release
-this file ships with. `DollMI.Core` references no packages.
+Package versions are the ones pinned in `src/EpiphyllumModLoader.App/EpiphyllumModLoader.App.csproj` at the time of the release
+this file ships with. `EpiphyllumModLoader.Core` references no packages.
 
-**Not redistributed:** the game itself. DollMI ships no game content and modifies no game file.
+**Not redistributed:** the game itself. Epiphyllum Mod Loader ships no game content and modifies no game file.
 
 The release is a self-contained build, so it also carries the **.NET runtime** (Microsoft, MIT,
 <https://github.com/dotnet/runtime>).
@@ -17,7 +17,7 @@ The release is a self-contained build, so it also carries the **.NET runtime** (
 
 `3dmigoto\` in the release (`host\` in this repository) carries the components that are not MIT: the
 3Dmigoto loader and proxy DLL (**GPL v3**, shipped byte-identical from official upstream releases,
-not linked into the app) and Microsoft's HLSL compiler redistributable (Microsoft's terms, not GPL).
+not linked into the app) and Microsoft's HLSL compiler and OpenMP runtime redistributables (Microsoft's terms, not GPL).
 Per-file sources, licenses, and SHA-256 hashes: [host/NOTICE.md](host/NOTICE.md). The GPL text ships
 as `host/LICENSE.GPL.txt`.
 

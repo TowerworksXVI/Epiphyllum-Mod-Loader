@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    EpiphyllumModLoader.App — the single-window Avalonia UI. A thin front-end over EpiphyllumModLoader.Core: it calls
+    ModImporter / ModLibrary / MigotoHost directly, and holds no policy of its own.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <Version>0.3.0</Version>
+    <AssemblyVersion>0.3.0.0</AssemblyVersion>
+    <FileVersion>0.3.0.0</FileVersion>
+    <NeutralLanguage>en</NeutralLanguage>
+    <!-- The string catalog resx sits beside its generated accessor of the same name, and by default the
+         SDK would name the resource after that class. Folder-based names keep the base name the
+         accessor reads (EpiphyllumModLoader.App.Text.Strings) fixed by where the resx lives. -->
+    <EmbeddedResourceUseDependentUponConvention>false</EmbeddedResourceUseDependentUponConvention>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The language rules the Settings window and startup apply are internal; the tests drive them directly. -->
+    <InternalsVisibleTo Include="EpiphyllumModLoader.Core.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the bundled 3DMigoto host, shipped verbatim beside the exe: the library IS its Mods\ folder and
+         Launch starts its loader, so a build without it has nothing to manage or run -->
+    <Content Include="..\..\host\**\*" LinkBase="3dmigoto" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.20" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.20" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.20" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.20" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.20" Condition="'$(Configuration)' == 'Debug'" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EpiphyllumModLoader.Core\EpiphyllumModLoader.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -5,6 +5,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
-  <!-- No reference to DollMI.Core: Core compiles its own generated accessor, so a resx edit that has not
+  <!-- No reference to EpiphyllumModLoader.Core: Core compiles its own generated accessor, so a resx edit that has not
        been regenerated yet must not stop the generator from building. -->
 </Project>

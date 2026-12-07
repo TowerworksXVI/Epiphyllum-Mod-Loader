@@ -1,4 +1,4 @@
-# Using DollMI
+# Using Epiphyllum Mod Loader
 
 A walk from the release zip to a mod on screen. If something goes wrong, the last section covers what
 usually causes it.
@@ -6,10 +6,10 @@ usually causes it.
 ## 1. Install
 
 Extract the release zip anywhere you like — Desktop, a games folder, an external drive. Do not
-extract it *into* the game folder; DollMI keeps its mods beside itself on purpose, so that a game
+extract it *into* the game folder; Epiphyllum Mod Loader keeps its mods beside itself on purpose, so that a game
 update can never touch them.
 
-Run `DollMI.exe`. There is no installer and no runtime to install.
+Run `Epiphyllum Mod Loader.exe`. There is no installer and no runtime to install.
 
 The first thing to check is the bottom-right of the window: it should read **✓ 3DMigoto ready**. That
 is the app confirming that the 3DMigoto it ships with is intact. If it says a piece is missing, the
@@ -32,18 +32,19 @@ C:\Program Files (x86)\Steam\steamapps\common\GIRLS' FRONTLINE 2 EXILIUM
 Drag the mod onto the window — a folder or a `.zip`, either works — or use **Add mod…**.
 
 What you want to drop is the mod folder itself: the one that has `mod.ini` in it. If the zip you
-downloaded holds one folder with everything inside it, drop the zip and DollMI works it out.
+downloaded holds one folder with everything inside it, drop the zip and Epiphyllum Mod Loader works it out.
 
 The mod appears as a card, **off**. Nothing has changed in the game yet.
 
 If what you have is ini text rather than a folder, such as a hide override posted in a thread, use
 **Paste mod…**: give it a name, optionally the character it changes, paste the text, and **Add**.
 
-If a mod by that name is already in the library, DollMI asks before replacing it with the new
+If a mod by that name is already in the library, Epiphyllum Mod Loader asks before replacing it with the new
 version. The replaced mod stays on or off as it was. Hold Shift while dropping to replace without
 the question.
 
-Some mods need the game's GPU skinning setting on. If you add one while it is off, DollMI asks:
+Some mods need the game's GPU skinning setting on. While it is off, Epiphyllum Mod Loader asks once at startup,
+and again if you add one of those mods:
 **Turn on** changes it (close the game first), **Not now** leaves it off, and **Don't ask again** is
 for when you turn GPU skinning on some other way. **Settings → GPU skinning** changes it later.
 
@@ -52,11 +53,11 @@ for when you turn GPU skinning on some other way. **Settings → GPU skinning** 
 Click **Activate** on the card. The badge flips to active.
 
 Behind the scenes this renames the mod's folder: 3DMigoto skips any folder whose name starts with
-`DISABLED`, and DollMI turns a mod off by adding `DISABLED_` to its name. You can see it for yourself
+`DISABLED`, and Epiphyllum Mod Loader turns a mod off by adding `DISABLED_` to its name. You can see it for yourself
 with **ⓘ → Reveal folder**.
 
 Only run one mod per character at a time. Two mods that replace the same meshes will fight, and
-neither DollMI nor 3DMigoto picks a winner.
+neither Epiphyllum Mod Loader nor 3DMigoto picks a winner.
 
 ## 5. Launch
 
@@ -68,7 +69,7 @@ Click **▶ Launch game**.
   stage.
 - The button stays off while the game it launched is running.
 
-**Start the game from DollMI, not from Steam.** 3DMigoto cannot attach to a game that is already
+**Start the game from Epiphyllum Mod Loader, not from Steam.** 3DMigoto cannot attach to a game that is already
 running, so a game started any other way will simply have no mods in it.
 
 Once you are in game, your mod should be visible on the character it was built for.
@@ -77,10 +78,16 @@ Once you are in game, your mod should be visible on the character it was built f
 
 **F10** is 3DMigoto's own key: it reloads every mod without restarting the game.
 
-That makes DollMI usable with the game still open. Alt-tab out, activate or deactivate whatever you
+That makes Epiphyllum Mod Loader usable with the game still open. Alt-tab out, activate or deactivate whatever you
 like, alt-tab back, press F10, and the change is on screen. No restart, no relaunch.
 
 **F6** turns every mod off at once, for a look at the unmodded character; F6 again brings them back.
+
+**F1** shows the list of these keys over the game; F1 again hides it.
+
+**Numpad 0** turns 3DMigoto's hunting mode on and off. It is for mod makers: the numpad keys step
+through the shaders and buffers the game draws, and copy the selected one's hash. The F1 list names
+each key.
 
 3DMigoto's warnings, such as two mods claiming the same thing, show on screen for a few seconds after
 the game starts and after each F10, then clear. The full list is in `3dmigoto\d3d11_log.txt`.
@@ -97,7 +104,7 @@ whether the HUD shows extra detail. They take effect on Close; F10 in game picks
   confirmation says so. Shift-clicking Delete on a card skips the confirmation.
 - **Search**, **Sort** and the character menu beside them narrow and order the list once you have
   more mods than fit the window. Sort offers active first, name, recently added and character, and
-  DollMI remembers your choice.
+  Epiphyllum Mod Loader remembers your choice.
 - **Settings → Copy diagnostics** puts a redacted summary on your clipboard — app version, your mods
   and their states, and the environment facts that explain most problems. Paste it when asking for
   help; it carries no usernames or personal paths.
@@ -109,8 +116,9 @@ Check, in this order: the card is active; the game was started with **Launch gam
 Steam; and you are looking at the right character. Press F10 in game to force a reload. If it still
 does not appear, the mod may have been built for an older version of the game — a game update can
 leave a mod pointing at geometry that no longer matches, and the result is a mod that quietly does
-nothing. A mod that needs GPU skinning says so in its **ⓘ** drawer while the setting is off; a game
-update can turn the setting off, so check **Settings → GPU skinning** after one.
+nothing. A mod that needs GPU skinning says so in its **ⓘ** drawer while the setting is off. A game
+update can turn the setting off; if you had turned it on in Epiphyllum Mod Loader, Epiphyllum Mod Loader turns it on again
+when it next starts or launches the game.
 
 **A mod won't switch on or off.**
 The message says what the file system refused. If it mentions the game holding the files, close the
@@ -120,22 +128,64 @@ game and try again.
 Set the folder in Settings. Pick the folder containing `GF2_Exilium_Data`, not `GF2_Exilium_Data`
 itself and not the Steam `common` folder.
 
+**Launch says another 3DMigoto loader is running.**
+Only one 3DMigoto loader can run at a time, whichever game it is for. Close the other loader's
+window, then launch again.
+
+**Launch says permission declined.**
+The Windows prompt for 3DMigoto was answered No. Launch again and allow it; nothing was started.
+
 **Launch game is greyed out.**
 Hover it — it says which half is missing: no game folder, an incomplete bundled 3DMigoto, or the
-game DollMI launched still running.
+game Epiphyllum Mod Loader launched still running.
 
 **Two cards for the same mod, marked as a duplicate.**
 Two folders in `3dmigoto\Mods\` claim the same name — usually one active and one `DISABLED_` copy
-left by hand. DollMI will not guess which you meant. Open `3dmigoto\Mods\` and delete the one you do
+left by hand. Epiphyllum Mod Loader will not guess which you meant. Open `3dmigoto\Mods\` and delete the one you do
 not want.
 
-## Updating DollMI
+## Updating 3DMigoto
 
-Close DollMI, then extract the new zip into the folder containing your existing `DollMI` folder.
+Epiphyllum Mod Loader includes a 3DMigoto build, and **Settings → 3DMigoto build** replaces it with a newer one or
+with another fork.
+
+1. Close the game.
+2. Open **Settings**. The **3DMigoto build** card shows the build that is installed and the address
+   of a GitHub repository.
+3. Leave the address as it is to update from XXMI-Libs-Package, or paste the address of another
+   3DMigoto fork's repository. A repository address means its latest release. The address of one
+   release's page, ending in `/releases/tag/` and the release's name, means that release.
+4. Click **Update**. The line under the address reports the download, then the result. **Stop** ends
+   an update that is still downloading.
+
+Epiphyllum Mod Loader installs a release only when one of its zip files holds a `d3d11.dll` that is a 64-bit
+3DMigoto build the loader can start. It takes that DLL and the DLLs it needs from the same zip, and
+nothing else in the zip. The shader compiler, `d3dcompiler_47.dll`, is taken only when it is
+Microsoft's own; otherwise the one already installed stays. A release whose DLL needs a file that
+neither the zip nor Windows has is refused. A refused update leaves the installed build as it was.
+
+An update leaves `3dmigoto\Mods\`, the loader and `d3dx_user.ini` alone. It rebuilds
+`3dmigoto\d3dx.ini`: when the release has a `d3dx.ini` written for `d3d11.dll`, the sections
+Epiphyllum Mod Loader needs replace the sections of the same name in it, and its other sections stay. Otherwise
+Epiphyllum Mod Loader's own `d3dx.ini` is used. Changes made to `d3dx.ini` by hand are not carried over. The
+file as it was before the update is saved as `d3dx.previous.ini`.
+
+## Updating Epiphyllum Mod Loader
+
+Close Epiphyllum Mod Loader, then extract the new zip into the folder containing your existing `Epiphyllum Mod Loader` folder.
 Allow it to replace existing files when prompted. Your `3dmigoto\Mods\` folder, your
 `app_config.json` settings and `library.json` stay in place.
+
+The zip includes its own 3DMigoto build, which replaces the installed one. If you had installed
+another with **Settings → 3DMigoto build**, click **Update** there again.
 
 Extracting over an existing installation can leave files that the new version no longer uses.
 For a clean installation, extract into a fresh location, then copy `3dmigoto\Mods\`,
 `app_config.json` and `library.json` (where present) from the old installation before starting
-DollMI. `library.json` holds when each mod was added, for the recently added sort.
+Epiphyllum Mod Loader. `library.json` holds when each mod was added, for the recently added sort.
+
+### From DollMI
+
+Epiphyllum Mod Loader was called DollMI through version 0.2.0, and its folder was `DollMI`. Close
+DollMI, rename that folder to `Epiphyllum Mod Loader`, then extract the new zip over it as above. Start
+`Epiphyllum Mod Loader.exe` from then on. It removes the old `DollMI.exe` the first time it runs.

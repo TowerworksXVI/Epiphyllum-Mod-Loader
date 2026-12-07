@@ -5,32 +5,36 @@
 Needs the .NET 10 SDK. Nothing else.
 
 ```
-dotnet build DollMI.slnx
+dotnet build EpiphyllumModLoader.slnx
 ```
 
 ## Test
 
 ```
-dotnet test DollMI.slnx
+dotnet test EpiphyllumModLoader.slnx
 ```
 
 ## The bundled 3DMigoto
 
 `host/` is third-party software under the GPL v3, shipped verbatim. It is not ours to edit, reformat
-or sanitize, and nothing in the app writes to anything derived from it except to create `Mods\`. Its
-`d3dx.ini` targets the game by process *name*, so nothing is ever templated per install. If it needs
-to change, the change belongs upstream. See [host/NOTICE.md](host/NOTICE.md).
+or sanitize; if a binary needs to change, the change belongs upstream. Its `d3dx.ini` targets the
+game by process *name*, so nothing is templated per install. See [host/NOTICE.md](host/NOTICE.md).
+
+The app writes only to the installed copy, `3dmigoto\` beside the exe: it creates `Mods\`, sets the
+three `d3dx.ini` keys that Settings owns, and replaces the build when the user updates 3DMigoto from
+Settings. `host/d3dx.ini` is also embedded in `EpiphyllumModLoader.Core`, as the configuration an update
+rebuilds `d3dx.ini` from.
 
 ## Publish a release build
 
 Self-contained win-x64, then repacked into the release layout.
 
 ```
-dotnet publish src/DollMI.App/DollMI.App.csproj -c Release -r win-x64 --self-contained true -o out/publish
+dotnet publish src/EpiphyllumModLoader.App/EpiphyllumModLoader.App.csproj -c Release -r win-x64 --self-contained true -o out/publish
 dotnet run --project tools/PackRelease -- out/publish out/release
 ```
 
-That yields `DollMI.exe` alone at the root, every assembly under `app\`, and the bundled `3dmigoto\`
+That yields `Epiphyllum Mod Loader.exe` alone at the root, every assembly under `app\`, and the bundled `3dmigoto\`
 at the root beside the exe. The host must not land under `app\`: the app anchors it on the folder
 holding the exe, and it is the folder a user opens to reach their mods.
 
@@ -56,8 +60,8 @@ Two habits the codebase keeps that are easy to miss:
 
 ## User-facing text
 
-Text a user reads goes in a string catalog: `src/DollMI.Core/Text/CoreStrings.resx` for Core,
-`src/DollMI.App/Text/Strings.resx` for the app. Add the string to the resx first, then read it through
+Text a user reads goes in a string catalog: `src/EpiphyllumModLoader.Core/Text/CoreStrings.resx` for Core,
+`src/EpiphyllumModLoader.App/Text/Strings.resx` for the app. Add the string to the resx first, then read it through
 the generated accessor (`CoreStrings.Name`, `Strings.Name`), and add its translation to the
 `.zh-Hans.resx` beside it. Every entry carries a one-line comment; `params:` is left out when the text
 has no `{0}` holes, and otherwise describes every one:
@@ -69,8 +73,8 @@ surface: <button|label|tooltip|status|error|confirmation|title|empty-state|note|
 The accessors are generated and committed; regenerate the one whose resx you edited:
 
 ```
-dotnet run --project tools/GenStrings -- src/DollMI.Core/Text/CoreStrings.resx src/DollMI.Core/Text/CoreStrings.cs DollMI.Core CoreStrings DollMI.Core.Text.CoreStrings
-dotnet run --project tools/GenStrings -- src/DollMI.App/Text/Strings.resx src/DollMI.App/Text/Strings.cs DollMI.App Strings DollMI.App.Text.Strings
+dotnet run --project tools/GenStrings -- src/EpiphyllumModLoader.Core/Text/CoreStrings.resx src/EpiphyllumModLoader.Core/Text/CoreStrings.cs EpiphyllumModLoader.Core CoreStrings EpiphyllumModLoader.Core.Text.CoreStrings
+dotnet run --project tools/GenStrings -- src/EpiphyllumModLoader.App/Text/Strings.resx src/EpiphyllumModLoader.App/Text/Strings.cs EpiphyllumModLoader.App Strings EpiphyllumModLoader.App.Text.Strings
 ```
 
 ## Pull requests
