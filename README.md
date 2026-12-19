@@ -55,7 +55,7 @@ hovering over it says why.
   one, **Reveal folder**, and **Delete**.
 - **Delete** removes the mod's folder. Deleting an active mod is allowed and asks first;
   shift-clicking a card's Delete skips the question.
-- **Settings** holds the language, the game folder, the 3DMigoto switches, the **3DMigoto build**,
+- **Settings** holds the language, the game folder, the 3DMigoto settings, the **3DMigoto build**,
   **GPU skinning**, **Copy diagnostics** (a summary to paste when asking for help, with your account
   name and personal paths removed) and the version.
 - Epiphyllum Mod Loader is in English and Simplified Chinese. It follows your Windows display language until you
@@ -63,11 +63,13 @@ hovering over it says why.
 
 ### GPU skinning
 
-Some mods need the game's GPU skinning setting on. While it is off, Epiphyllum Mod Loader asks whether to turn it
-on once at startup, and again when you add one of those mods; **Settings → GPU skinning** turns it on or off at any time. The game must be
-closed to change it, and Epiphyllum Mod Loader saves a copy of the game's settings file in `backups\` before every
-change. A game update can turn the setting back off. If you turned it on in Epiphyllum Mod Loader, Epiphyllum Mod Loader
-turns it on again the next time it starts or launches the game, and says so.
+Some mods require GPU skinning. Others can use it and still work with it off.
+[Adding a mod](USAGE.md#3-add-a-mod) explains when Epiphyllum Mod Loader asks to turn it on.
+
+You can change it in **Settings → GPU skinning** with the game closed. Epiphyllum Mod Loader
+backs up the game's settings file in `backups\` before each change. If a game update turns it
+off after you enabled it here, Epiphyllum Mod Loader turns it back on at startup or launch
+and tells you.
 
 ### Update 3DMigoto
 
@@ -95,9 +97,17 @@ optional; a mod without one is listed by its folder name.
 }
 ```
 
-`requires_gpu_skinning` tells Epiphyllum Mod Loader whether the mod needs the game's GPU skinning on: `true` if it
-does, `false` if it works either way. When it is left out, Epiphyllum Mod Loader reads the mod's ini files for
-signs that it does: a resized vertex buffer, weights of the mod's own, or a stream-output pass.
+Choose the marker that describes your mod.
+
+| Mod behavior | Field in `gf2mod.json` |
+|---|---|
+| Needs GPU skinning | `"requires_gpu_skinning": true` |
+| Uses GPU skinning when available and works with it off | `"supports_gpu_skinning": true` |
+| Needs no GPU skinning prompt | `"requires_gpu_skinning": false` |
+
+An explicit requirement takes priority if both flags are true. With neither field present,
+Epiphyllum Mod Loader checks the mod's INI files for a resized vertex buffer, custom weights
+or a stream-output pass.
 
 `preview` names an image at the root of the mod's own folder. 3DMigoto ignores the image, so it's
 safe to include.

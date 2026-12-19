@@ -17,7 +17,7 @@ namespace EpiphyllumModLoader.App.Views;
 
 /// <summary>What Settings hands back: a changed game folder (null when unchanged or cancelled), the host
 /// settings as they stand on close, the GPU skinning switch (null when it couldn't be changed or wasn't
-/// committed), whether to ask when an added mod needs it, the language tag to store (null when the
+/// committed), whether to ask when an added mod can use it, the language tag to store (null when the
 /// Language row was left as it opened, or on a cancel), and the address in the 3DMigoto build card (null on a
 /// cancel) — the caller applies each only when it differs from what it gave.</summary>
 public readonly record struct SettingsResult(string? GameDir, HostSettings Host, bool? GpuSkinning, bool AskGpuSkinning,

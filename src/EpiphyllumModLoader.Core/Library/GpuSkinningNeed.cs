@@ -7,7 +7,7 @@ using System.Linq;
 namespace EpiphyllumModLoader.Core.Library;
 
 /// <summary>
-/// Whether a mod without the <c>requires_gpu_skinning</c> marker needs the game's GPU skinning on, read from
+/// Whether a mod without either GPU skinning marker needs the game's GPU skinning on, read from
 /// the text of its ini files alone. With GPU skinning on, the game skins each part in a pass of its own that
 /// takes the rest-pose vertices, the weights bound at <c>vb2</c> and the bone matrices, and writes a buffer
 /// sized for the part's original vertex count. A mod that hands the game geometry it has not posed itself
@@ -26,14 +26,6 @@ namespace EpiphyllumModLoader.Core.Library;
 /// </summary>
 public static class GpuSkinningNeed
 {
-    /// <summary>An ini past this size is not read. Mod inis run to a few hundred kilobytes; a file this
-    /// large is not one worth holding in memory to answer a yes-or-no question.</summary>
-    private const long MaxIniBytes = 16L * 1024 * 1024;
-
-    /// <summary>The folder-name stem the bundled host skips at every depth, so an ini under it is never
-    /// loaded. The mod's own folder may carry it: that is how a mod is switched off.</summary>
-    private const string HostSkips = "DISABLED";
-
     /// <summary>One ini's answer, kept by path while its size and write time stay the same. The library is
     /// re-read after every operation, and a mod's ini text doesn't change between two of them.</summary>
     private static readonly ConcurrentDictionary<string, (long Length, DateTime Written, IniFacts Facts)> Cache =
@@ -48,12 +40,12 @@ public static class GpuSkinningNeed
     public static bool InFolder(string modDir)
     {
         var facts = new List<IniFacts>();
-        foreach (string ini in LoadedInis(modDir))
+        foreach (string ini in ModIniFiles.Under(modDir))
         {
             try
             {
                 var file = new FileInfo(ini);
-                if (!file.Exists || file.Length > MaxIniBytes) continue;
+                if (!file.Exists || file.Length > ModIniFiles.MaxBytes) continue;
                 if (!Cache.TryGetValue(ini, out var hit) || hit.Length != file.Length || hit.Written != file.LastWriteTimeUtc)
                 {
                     hit = (file.Length, file.LastWriteTimeUtc, Read(File.ReadAllText(ini)));
@@ -74,31 +66,6 @@ public static class GpuSkinningNeed
         if (facts.Any(f => f.Needs)) return true;
         var defined = new HashSet<string>(facts.SelectMany(f => f.Defines), StringComparer.OrdinalIgnoreCase);
         return facts.SelectMany(f => f.BindsAsWeights).Any(defined.Contains);
-    }
-
-    /// <summary>The ini files the host loads from a mod folder: every <c>.ini</c> at any depth, outside
-    /// subfolders whose name starts with the stem the host skips.</summary>
-    private static IEnumerable<string> LoadedInis(string modDir)
-    {
-        var pending = new Stack<string>();
-        pending.Push(modDir);
-        while (pending.Count > 0)
-        {
-            string dir = pending.Pop();
-            string[] files, dirs;
-            try
-            {
-                files = Directory.GetFiles(dir, "*.ini");
-                dirs = Directory.GetDirectories(dir);
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { continue; }
-            foreach (string file in files)
-                if (!Path.GetFileName(file).StartsWith(HostSkips, StringComparison.OrdinalIgnoreCase))
-                    yield return file;
-            foreach (string sub in dirs)
-                if (!Path.GetFileName(sub).StartsWith(HostSkips, StringComparison.OrdinalIgnoreCase))
-                    pending.Push(sub);
-        }
     }
 
     /// <summary>Read one ini's text for the three rules.</summary>

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -10,7 +9,7 @@ using EpiphyllumModLoader.App.ViewModels;
 namespace EpiphyllumModLoader.App.Views;
 
 /// <summary>
-/// The question asked when GPU skinning is off, at first launch or when mods need it: turn it on, not now, or
+/// The question asked when GPU skinning is off, at first launch or when mods can use it: turn it on, not now, or
 /// don't ask again. Code-built like <see cref="ConfirmWindow"/>. Enter turns it on; Esc and the title-bar X
 /// are "Not now".
 /// </summary>
@@ -63,10 +62,22 @@ public sealed class GpuSkinningPrompt : Window
 
     /// <summary>Ask modally over <paramref name="owner"/> about the mods named. Closing the window any other
     /// way answers "Not now".</summary>
-    public static Task<GpuSkinningChoice> Show(Window owner, IReadOnlyList<string> names) =>
-        Ask(owner, names.Count == 1
-            ? Strings.GpuPromptOne(names[0])
-            : Strings.GpuPromptMany(names.Count, MainWindow.Quoted(names)));
+    public static Task<GpuSkinningChoice> Show(Window owner, GpuSkinningRequest request) =>
+        Ask(owner, Describe(request));
+
+    internal static string Describe(GpuSkinningRequest request)
+    {
+        var lines = new List<string>();
+        if (request.Required is { Count: > 0 } required)
+            lines.Add(required.Count == 1
+                ? Strings.GpuPromptOne(required[0])
+                : Strings.GpuPromptMany(required.Count, MainWindow.Quoted(required)));
+        if (request.Optional is { Count: > 0 } optional)
+            lines.Add(optional.Count == 1
+                ? Strings.GpuPromptOptionalOne(optional[0])
+                : Strings.GpuPromptOptionalMany(optional.Count, MainWindow.Quoted(optional)));
+        return string.Join("\n\n", lines);
+    }
 
     /// <summary>Ask modally over <paramref name="owner"/> the one-time launch question, which names no mods.</summary>
     public static Task<GpuSkinningChoice> ShowAtLaunch(Window owner) => Ask(owner, Strings.GpuPromptFirstRun);

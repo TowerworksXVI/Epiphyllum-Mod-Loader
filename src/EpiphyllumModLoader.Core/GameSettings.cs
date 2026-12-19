@@ -24,7 +24,7 @@ public sealed class GameSettings
     /// <summary>The order the library is shown in.</summary>
     public Library.LibrarySort Sort { get; set; } = Library.LibrarySort.ActiveFirst;
 
-    /// <summary>Ask to turn GPU skinning on when an added mod needs it. False once the user picks "Don't ask
+    /// <summary>Ask to turn GPU skinning on when an added mod can use it. False once the user picks "Don't ask
     /// again", which also hides the window's GPU skinning warning: they manage the setting some other way.</summary>
     public bool AskGpuSkinning { get; set; } = true;
 

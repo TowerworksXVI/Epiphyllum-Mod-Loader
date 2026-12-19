@@ -29,10 +29,13 @@ public sealed class ModSidecar
     /// own folder, so any directory part a sidecar carries is ignored rather than followed out of it.</summary>
     public string? Preview { get; set; }
     /// <summary>Whether the mod needs the game's GPU skinning on, in its author's word:
-    /// <c>"requires_gpu_skinning": true</c> or <c>false</c>. Null when the sidecar doesn't say, which leaves
-    /// the question to <see cref="GpuSkinningNeed"/>.</summary>
+    /// <c>"requires_gpu_skinning": true</c> or <c>false</c>. Null when unspecified.</summary>
     [System.Text.Json.Serialization.JsonPropertyName("requires_gpu_skinning")]
     public bool? RequiresGpuSkinning { get; set; }
+
+    /// <summary>The mod can use GPU skinning but also works with it off.</summary>
+    [System.Text.Json.Serialization.JsonPropertyName("supports_gpu_skinning")]
+    public bool? SupportsGpuSkinning { get; set; }
 
     /// <summary>The largest sidecar worth reading. Metadata for one mod is a few hundred bytes; anything past
     /// this is not a sidecar, and reading it into memory to find that out is the failure mode to avoid.</summary>

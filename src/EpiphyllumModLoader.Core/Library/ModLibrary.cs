@@ -122,9 +122,11 @@ public sealed class ModLibrary
             Character = Trimmed(meta?.Character) ?? "",
             Outfit = Trimmed(meta?.Outfit) ?? "",
             Preview = preview,
-            // The author's marker is the answer when the sidecar carries one, either way. Without it the
-            // mod's own ini text decides.
-            RequiresGpuSkinning = meta?.RequiresGpuSkinning ?? GpuSkinningNeed.InFolder(modDir),
+            // A dual-mode mod contains GPU commands even though it works with the setting off.
+            // An explicit requirement wins if both markers are true. Only infer from unmarked mods.
+            RequiresGpuSkinning = meta?.RequiresGpuSkinning
+                ?? (meta?.SupportsGpuSkinning is null && GpuSkinningNeed.InFolder(modDir)),
+            SupportsGpuSkinning = meta?.SupportsGpuSkinning == true && meta.RequiresGpuSkinning != true,
             ModDir = modDir,
             Enabled = enabled,
             Status = enabled ? LibraryStatus.Active : LibraryStatus.Off,

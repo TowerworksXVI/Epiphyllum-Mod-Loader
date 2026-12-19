@@ -42,6 +42,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// final release when the window closes.</summary>
     public void Dispose()
     {
+        _keybindRead?.Cancel();
         foreach (var c in _allCards) c.Dispose();
     }
 
@@ -427,10 +428,10 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// <summary>Import a batch of mods (a folder or a zip each), then re-render. A new mod lands OFF. When some
     /// names are already in the library, <paramref name="askReplace"/> is shown those names once, and a yes
     /// replaces each of them in its current on/off state; a no keeps them as they were. Rejects are summarized
-    /// in the notice. When a mod that landed needs GPU skinning and it is off, <paramref name="askGpuSkinning"/>
+    /// in the notice. When a mod that landed can use GPU skinning and it is off, <paramref name="askGpuSkinning"/>
     /// is shown their names once, after the summary.</summary>
     public async Task ImportFilesAsync(IEnumerable<string> paths, Func<IReadOnlyList<string>, Task<bool>> askReplace,
-        Func<IReadOnlyList<string>, Task<GpuSkinningChoice>> askGpuSkinning)
+        Func<GpuSkinningRequest, Task<GpuSkinningChoice>> askGpuSkinning)
     {
         if (IsBusy) return;
         var files = paths.ToList();
@@ -455,8 +456,8 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         if (tally.Rejected.Count > 0) LastError = string.Join("\n", tally.Rejected);
         if (SummarizeImport(tally) is { } toast) ShowToast(toast);
 
-        if (GpuModsToAskAbout(tally.Landed) is { Count: > 0 } needGpu)
-            await ApplyGpuSkinningChoiceAsync(await askGpuSkinning(needGpu));
+        if (GpuModsToAskAbout(tally.Landed) is { } request)
+            await ApplyGpuSkinningChoiceAsync(await askGpuSkinning(request));
     }
 
     /// <summary>The characters the library's mods name, for the paste window's suggestions.</summary>
@@ -468,7 +469,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// <see cref="PastedMod.Problem"/>.</summary>
     public async Task PasteModAsync(string name, string? character, string iniText,
         Func<IReadOnlyList<string>, Task<bool>> askReplace,
-        Func<IReadOnlyList<string>, Task<GpuSkinningChoice>> askGpuSkinning)
+        Func<GpuSkinningRequest, Task<GpuSkinningChoice>> askGpuSkinning)
     {
         if (IsBusy) return;
         string temp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "epiphyllum-mod-loader-paste-" + Guid.NewGuid().ToString("N"));

@@ -37,6 +37,9 @@ public class HostSettingsTests
         // the warnings reach the log whatever the on-screen switch says, and the overlay clears after the window
         Assert.Contains("[Logging]", shipped);
         Assert.Contains("log_level = warning", shipped);
+        string infoOnly = new HostSettings { ShowWarnings = false }.ApplyTo(shipped);
+        Assert.Equal(shipped.Replace("show_warnings = 1", "show_warnings = 0"), infoOnly);
+        Assert.Equal(shipped, HostSettings.Default.ApplyTo(infoOnly));
         Assert.Contains("global $notice_until = time + 8", shipped);
         Assert.Contains("if hunting != 1 && time > $notice_until", shipped);
         Assert.Contains("post special = draw_3dmigoto_overlay", shipped);

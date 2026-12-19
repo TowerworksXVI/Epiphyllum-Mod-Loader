@@ -43,10 +43,12 @@ If a mod by that name is already in the library, Epiphyllum Mod Loader asks befo
 version. The replaced mod stays on or off as it was. Hold Shift while dropping to replace without
 the question.
 
-Some mods need the game's GPU skinning setting on. While it is off, Epiphyllum Mod Loader asks once at startup,
-and again if you add one of those mods:
-**Turn on** changes it (close the game first), **Not now** leaves it off, and **Don't ask again** is
-for when you turn GPU skinning on some other way. **Settings → GPU skinning** changes it later.
+When GPU skinning is off, Epiphyllum Mod Loader asks about turning it on once at startup
+and when you add mods that can use it. The prompt tells you which mods need it and which
+work either way. Only mods that need it can trigger a warning afterward.
+
+Choose **Turn on** with the game closed, **Not now** to leave it off, or **Don't ask again**
+to stop the prompts. You can change your choice in **Settings → GPU skinning**.
 
 ## 4. Switch it on
 
@@ -89,12 +91,12 @@ like, alt-tab back, press F10, and the change is on screen. No restart, no relau
 through the shaders and buffers the game draws, and copy the selected one's hash. The F1 list names
 each key.
 
-3DMigoto's warnings, such as two mods claiming the same thing, show on screen for a few seconds after
-the game starts and after each F10, then clear. The full list is in `3dmigoto\d3d11_log.txt`.
+Under **Settings → 3DMigoto**, **Show warnings and errors in game** is on by default.
+Clear it to hide both while keeping informational messages on screen. Warnings and errors
+still go to `3dmigoto\d3d11_log.txt`.
 
-**Settings → 3DMigoto** holds the few overlay switches worth having: whether those warnings show on
-screen at all, whether the hunting HUD is up from launch rather than waiting behind Numpad 0, and
-whether the HUD shows extra detail. They take effect on Close; F10 in game picks them up.
+The same card lets you show the hunting HUD at launch and add extra detail.
+Click **Close** to save, then press F10 in game to apply your changes.
 
 ## 7. Housekeeping
 

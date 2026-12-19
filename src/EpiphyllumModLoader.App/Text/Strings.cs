@@ -22,7 +22,7 @@ public static class Strings
     public static string AppName => Catalog.Get(Rm, nameof(AppName));
     /// <summary>note · Settings window, GPU skinning card switch explanation · "Off when GPU skinning is turned on some other way."</summary>
     public static string AskGpuHint => Catalog.Get(Rm, nameof(AskGpuHint));
-    /// <summary>label · Settings window, GPU skinning card switch · "Ask when an added mod needs it"</summary>
+    /// <summary>label · Settings window, GPU skinning card switch · "Ask when an added mod can use GPU skinning"</summary>
     public static string AskGpuLabel => Catalog.Get(Rm, nameof(AskGpuLabel));
     /// <summary>button · Settings window, game folder card · "Browse…"</summary>
     public static string BrowseButton => Catalog.Get(Rm, nameof(BrowseButton));
@@ -112,6 +112,10 @@ public static class Strings
     public static string GpuPromptMany(object? countOfModsTwoOrMore, object? theQuotedModNames) => Catalog.Format(Rm, nameof(GpuPromptMany), countOfModsTwoOrMore, theQuotedModNames);
     /// <summary>confirmation · question when an added mod needs GPU skinning · "'{0}' requires GPU skinning to be enabled in your game files." · {0}=mod name</summary>
     public static string GpuPromptOne(object? modName) => Catalog.Format(Rm, nameof(GpuPromptOne), modName);
+    /// <summary>confirmation · import prompt for mods with optional GPU skinning · "These {0} mods work with GPU skinning on or off — {1}." · {0}=count of mods, two or more; {1}=the quoted mod names</summary>
+    public static string GpuPromptOptionalMany(object? countOfModsTwoOrMore, object? theQuotedModNames) => Catalog.Format(Rm, nameof(GpuPromptOptionalMany), countOfModsTwoOrMore, theQuotedModNames);
+    /// <summary>confirmation · import prompt for a mod with optional GPU skinning · "'{0}' supports GPU skinning and also works with it off." · {0}=mod name</summary>
+    public static string GpuPromptOptionalOne(object? modName) => Catalog.Format(Rm, nameof(GpuPromptOptionalOne), modName);
     /// <summary>confirmation · GPU skinning question, at first launch or when added mods need it · "{0} Turn it on now?" · {0}=which mods need it, a sentence</summary>
     public static string GpuPromptQuestion(object? whichModsNeedItASentence) => Catalog.Format(Rm, nameof(GpuPromptQuestion), whichModsNeedItASentence);
     /// <summary>title · GPU skinning question, at first launch or when added mods need it · "GPU skinning"</summary>
@@ -180,6 +184,48 @@ public static class Strings
     public static string KeptNames_One(object? modName) => Catalog.Format(Rm, nameof(KeptNames_One), modName);
     /// <summary>note · toast, after the replace question was declined · "Kept {0} as they were." · {0}=mod names</summary>
     public static string KeptNames_Other(object? modNames) => Catalog.Format(Rm, nameof(KeptNames_Other), modNames);
+    /// <summary>label · change a mod key binding · "Change key binding"</summary>
+    public static string KeybindChange => Catalog.Get(Rm, nameof(KeybindChange));
+    /// <summary>label · details drawer, mod key bindings · "Cycle states"</summary>
+    public static string KeybindCycle => Catalog.Get(Rm, nameof(KeybindCycle));
+    /// <summary>error · toast, change a mod key binding · "Couldn't save the key binding. {0}" · {0}=error</summary>
+    public static string KeybindFailed(object? error) => Catalog.Format(Rm, nameof(KeybindFailed), error);
+    /// <summary>label · details drawer, mod key bindings · "Hold"</summary>
+    public static string KeybindHold => Catalog.Get(Rm, nameof(KeybindHold));
+    /// <summary>note · details drawer, mod key bindings · "Some mod files couldn't be read. The key binding list or conflict check may be incomplete."</summary>
+    public static string KeybindIncomplete => Catalog.Get(Rm, nameof(KeybindIncomplete));
+    /// <summary>note · change a mod key binding · "This changes the installed copy. Replacing the mod may reset the key binding."</summary>
+    public static string KeybindLocal => Catalog.Get(Rm, nameof(KeybindLocal));
+    /// <summary>note · change a mod key binding · "Press the keys to use instead of {0}. Press Esc to cancel." · {0}=current keys</summary>
+    public static string KeybindPress(object? currentKeys) => Catalog.Format(Rm, nameof(KeybindPress), currentKeys);
+    /// <summary>label · details drawer, mod key bindings · "Previous state"</summary>
+    public static string KeybindPrevious => Catalog.Get(Rm, nameof(KeybindPrevious));
+    /// <summary>tooltip · change a mod key binding · "This key binding has multiple definitions or special conditions. Edit it in the mod folder."</summary>
+    public static string KeybindReadOnly => Catalog.Get(Rm, nameof(KeybindReadOnly));
+    /// <summary>button · change a mod key binding · "Save"</summary>
+    public static string KeybindSave => Catalog.Get(Rm, nameof(KeybindSave));
+    /// <summary>note · toast, change a mod key binding · "Key binding saved. Press F10 in game to reload mods."</summary>
+    public static string KeybindSaved => Catalog.Get(Rm, nameof(KeybindSaved));
+    /// <summary>label · details drawer, mod key bindings · "Select state"</summary>
+    public static string KeybindSelect => Catalog.Get(Rm, nameof(KeybindSelect));
+    /// <summary>note · details drawer, mods with overlapping key bindings · "Also used by {0}" · {0}=other mod names</summary>
+    public static string KeybindShared(object? otherModNames) => Catalog.Format(Rm, nameof(KeybindShared), otherModNames);
+    /// <summary>note · details drawer and change a mod key binding, a key the app's own 3DMigoto setup uses in game · "Also used by Epiphyllum Mod Loader"</summary>
+    public static string KeybindSharedApp => Catalog.Get(Rm, nameof(KeybindSharedApp));
+    /// <summary>error · toast, change a mod key binding · "Couldn't save the key binding. Check that the mod file hasn't changed or been linked elsewhere."</summary>
+    public static string KeybindStale => Catalog.Get(Rm, nameof(KeybindStale));
+    /// <summary>label · details drawer, an unnamed state selected by a key binding · "State {0}" · {0}=state number</summary>
+    public static string KeybindState(object? stateNumber) => Catalog.Format(Rm, nameof(KeybindState), stateNumber);
+    /// <summary>note · change a mod key binding · "This mod already uses that key binding."</summary>
+    public static string KeybindTaken => Catalog.Get(Rm, nameof(KeybindTaken));
+    /// <summary>label · details drawer, mod key bindings · "Toggle"</summary>
+    public static string KeybindToggle => Catalog.Get(Rm, nameof(KeybindToggle));
+    /// <summary>label · details drawer, mod key bindings · "Toggle mod"</summary>
+    public static string KeybindToggleMod => Catalog.Get(Rm, nameof(KeybindToggleMod));
+    /// <summary>note · change a mod key binding · "Try another key."</summary>
+    public static string KeybindUnsupported => Catalog.Get(Rm, nameof(KeybindUnsupported));
+    /// <summary>label · details drawer, mod key bindings · "Key bindings"</summary>
+    public static string Keybinds => Catalog.Get(Rm, nameof(Keybinds));
     /// <summary>error · toast, after Settings' language could not be remembered · "The language choice wasn't saved. {0}" · {0}=why it wasn't saved</summary>
     public static string LanguageNotSaved(object? whyItWasnTSaved) => Catalog.Format(Rm, nameof(LanguageNotSaved), whyItWasnTSaved);
     /// <summary>status · header launch line · "Game is already running"</summary>
@@ -318,9 +364,9 @@ public static class Strings
     public static string SettingsLanguageLabel => Catalog.Get(Rm, nameof(SettingsLanguageLabel));
     /// <summary>title · Settings window · "Settings"</summary>
     public static string SettingsTitle => Catalog.Get(Rm, nameof(SettingsTitle));
-    /// <summary>note · Settings window, 3DMigoto card switch explanation · "Mod conflicts and unknown entries, for a few seconds after the game starts and after each F10. They go to d3d11_log.txt either way."</summary>
+    /// <summary>note · Settings window, 3DMigoto card switch explanation · "When off, informational messages still appear. Warnings and errors still go to d3d11_log.txt."</summary>
     public static string ShowWarningsHint => Catalog.Get(Rm, nameof(ShowWarningsHint));
-    /// <summary>label · Settings window, 3DMigoto card switch · "Show 3DMigoto's warnings on screen"</summary>
+    /// <summary>label · Settings window, 3DMigoto card switch · "Show warnings and errors in game"</summary>
     public static string ShowWarningsLabel => Catalog.Get(Rm, nameof(ShowWarningsLabel));
     /// <summary>label · main window, sort menu item · "Active first"</summary>
     public static string SortActiveFirst => Catalog.Get(Rm, nameof(SortActiveFirst));

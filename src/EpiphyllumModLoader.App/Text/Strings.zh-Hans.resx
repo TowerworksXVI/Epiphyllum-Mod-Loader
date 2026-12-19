@@ -37,7 +37,7 @@
     <value>如果用其他方式开启GPU蒙皮，请关闭此项。</value>
   </data>
   <data name="AskGpuLabel" xml:space="preserve">
-    <value>添加的Mod需要它时询问</value>
+    <value>添加支持GPU蒙皮的Mod时询问是否开启</value>
   </data>
   <data name="BrowseButton" xml:space="preserve">
     <value>浏览…</value>
@@ -95,6 +95,69 @@
   </data>
   <data name="DetailsAuthor" xml:space="preserve">
     <value>作者：{0}</value>
+  </data>
+  <data name="KeybindChange" xml:space="preserve">
+    <value>更改快捷键</value>
+  </data>
+  <data name="KeybindFailed" xml:space="preserve">
+    <value>无法保存快捷键。{0}</value>
+  </data>
+  <data name="KeybindLocal" xml:space="preserve">
+    <value>此更改仅适用于已安装的Mod。替换Mod可能会重置快捷键。</value>
+  </data>
+  <data name="KeybindPress" xml:space="preserve">
+    <value>按下新的快捷键以替换 {0}。按 Esc 取消。</value>
+  </data>
+  <data name="KeybindReadOnly" xml:space="preserve">
+    <value>此快捷键有多个定义或特殊条件。请在Mod文件夹中编辑。</value>
+  </data>
+  <data name="KeybindSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="KeybindSaved" xml:space="preserve">
+    <value>快捷键已保存。在游戏中按 F10 重新加载Mod。</value>
+  </data>
+  <data name="KeybindStale" xml:space="preserve">
+    <value>无法保存快捷键。请检查Mod文件是否已更改或链接至其他位置。</value>
+  </data>
+  <data name="KeybindTaken" xml:space="preserve">
+    <value>此Mod已使用该快捷键。</value>
+  </data>
+  <data name="KeybindUnsupported" xml:space="preserve">
+    <value>请尝试其他按键。</value>
+  </data>
+  <data name="KeybindCycle" xml:space="preserve">
+    <value>切换状态</value>
+  </data>
+  <data name="KeybindHold" xml:space="preserve">
+    <value>按住</value>
+  </data>
+  <data name="KeybindIncomplete" xml:space="preserve">
+    <value>部分Mod文件无法读取，快捷键列表或冲突检查可能不完整。</value>
+  </data>
+  <data name="KeybindPrevious" xml:space="preserve">
+    <value>上一个状态</value>
+  </data>
+  <data name="KeybindSelect" xml:space="preserve">
+    <value>选择状态</value>
+  </data>
+  <data name="KeybindShared" xml:space="preserve">
+    <value>同时用于以下Mod：{0}</value>
+  </data>
+  <data name="KeybindSharedApp" xml:space="preserve">
+    <value>昙花Mod加载器也使用此快捷键</value>
+  </data>
+  <data name="KeybindState" xml:space="preserve">
+    <value>状态 {0}</value>
+  </data>
+  <data name="KeybindToggle" xml:space="preserve">
+    <value>切换</value>
+  </data>
+  <data name="KeybindToggleMod" xml:space="preserve">
+    <value>开关Mod</value>
+  </data>
+  <data name="Keybinds" xml:space="preserve">
+    <value>快捷键</value>
   </data>
   <data name="DetailsTip" xml:space="preserve">
     <value>详情</value>
@@ -171,6 +234,12 @@
   </data>
   <data name="GpuPromptOne" xml:space="preserve">
     <value>“{0}”需要在游戏文件中开启GPU蒙皮。</value>
+  </data>
+  <data name="GpuPromptOptionalMany" xml:space="preserve">
+    <value>以下{0}个Mod支持GPU蒙皮，关闭时也能使用：{1}。</value>
+  </data>
+  <data name="GpuPromptOptionalOne" xml:space="preserve">
+    <value>“{0}”支持GPU蒙皮，关闭时也能使用。</value>
   </data>
   <data name="GpuPromptQuestion" xml:space="preserve">
     <value>{0}现在开启吗？</value>
@@ -483,10 +552,10 @@
     <value>设置</value>
   </data>
   <data name="ShowWarningsHint" xml:space="preserve">
-    <value>Mod冲突和未知条目，在游戏启动后以及每次按F10后显示几秒钟。无论是否显示，都会写入d3d11_log.txt。</value>
+    <value>关闭后仍会显示提示信息。警告和错误仍会写入d3d11_log.txt。</value>
   </data>
   <data name="ShowWarningsLabel" xml:space="preserve">
-    <value>在屏幕上显示3DMigoto的警告</value>
+    <value>在游戏中显示警告和错误</value>
   </data>
   <data name="SortActiveFirst" xml:space="preserve">
     <value>已启用优先</value>

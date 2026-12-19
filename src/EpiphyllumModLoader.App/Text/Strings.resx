@@ -45,7 +45,7 @@
     <comment>surface: note · where: Settings window, GPU skinning card switch explanation · budget: sentence</comment>
   </data>
   <data name="AskGpuLabel" xml:space="preserve">
-    <value>Ask when an added mod needs it</value>
+    <value>Ask when an added mod can use GPU skinning</value>
     <comment>surface: label · where: Settings window, GPU skinning card switch · budget: short</comment>
   </data>
   <data name="BrowseButton" xml:space="preserve">
@@ -123,6 +123,90 @@
   <data name="DetailsAuthor" xml:space="preserve">
     <value>by {0}</value>
     <comment>surface: label · where: details drawer, the mod's author · params: {0}=author name · budget: short</comment>
+  </data>
+  <data name="KeybindChange" xml:space="preserve">
+    <value>Change key binding</value>
+    <comment>surface: label · where: change a mod key binding · budget: short</comment>
+  </data>
+  <data name="KeybindFailed" xml:space="preserve">
+    <value>Couldn't save the key binding. {0}</value>
+    <comment>surface: error · where: toast, change a mod key binding · params: {0}=error · budget: sentence</comment>
+  </data>
+  <data name="KeybindLocal" xml:space="preserve">
+    <value>This changes the installed copy. Replacing the mod may reset the key binding.</value>
+    <comment>surface: note · where: change a mod key binding · budget: sentence</comment>
+  </data>
+  <data name="KeybindPress" xml:space="preserve">
+    <value>Press the keys to use instead of {0}. Press Esc to cancel.</value>
+    <comment>surface: note · where: change a mod key binding · params: {0}=current keys · budget: sentence</comment>
+  </data>
+  <data name="KeybindReadOnly" xml:space="preserve">
+    <value>This key binding has multiple definitions or special conditions. Edit it in the mod folder.</value>
+    <comment>surface: tooltip · where: change a mod key binding · budget: sentence</comment>
+  </data>
+  <data name="KeybindSave" xml:space="preserve">
+    <value>Save</value>
+    <comment>surface: button · where: change a mod key binding · budget: short</comment>
+  </data>
+  <data name="KeybindSaved" xml:space="preserve">
+    <value>Key binding saved. Press F10 in game to reload mods.</value>
+    <comment>surface: note · where: toast, change a mod key binding · budget: sentence</comment>
+  </data>
+  <data name="KeybindStale" xml:space="preserve">
+    <value>Couldn't save the key binding. Check that the mod file hasn't changed or been linked elsewhere.</value>
+    <comment>surface: error · where: toast, change a mod key binding · budget: sentence</comment>
+  </data>
+  <data name="KeybindTaken" xml:space="preserve">
+    <value>This mod already uses that key binding.</value>
+    <comment>surface: note · where: change a mod key binding · budget: sentence</comment>
+  </data>
+  <data name="KeybindUnsupported" xml:space="preserve">
+    <value>Try another key.</value>
+    <comment>surface: note · where: change a mod key binding · budget: sentence</comment>
+  </data>
+  <data name="KeybindCycle" xml:space="preserve">
+    <value>Cycle states</value>
+    <comment>surface: label · where: details drawer, mod key bindings · budget: short</comment>
+  </data>
+  <data name="KeybindHold" xml:space="preserve">
+    <value>Hold</value>
+    <comment>surface: label · where: details drawer, mod key bindings · budget: short</comment>
+  </data>
+  <data name="KeybindIncomplete" xml:space="preserve">
+    <value>Some mod files couldn't be read. The key binding list or conflict check may be incomplete.</value>
+    <comment>surface: note · where: details drawer, mod key bindings · budget: sentence</comment>
+  </data>
+  <data name="KeybindPrevious" xml:space="preserve">
+    <value>Previous state</value>
+    <comment>surface: label · where: details drawer, mod key bindings · budget: short</comment>
+  </data>
+  <data name="KeybindSelect" xml:space="preserve">
+    <value>Select state</value>
+    <comment>surface: label · where: details drawer, mod key bindings · budget: short</comment>
+  </data>
+  <data name="KeybindShared" xml:space="preserve">
+    <value>Also used by {0}</value>
+    <comment>surface: note · where: details drawer, mods with overlapping key bindings · params: {0}=other mod names · budget: sentence</comment>
+  </data>
+  <data name="KeybindSharedApp" xml:space="preserve">
+    <value>Also used by Epiphyllum Mod Loader</value>
+    <comment>surface: note · where: details drawer and change a mod key binding, a key the app's own 3DMigoto setup uses in game · budget: sentence</comment>
+  </data>
+  <data name="KeybindState" xml:space="preserve">
+    <value>State {0}</value>
+    <comment>surface: label · where: details drawer, an unnamed state selected by a key binding · params: {0}=state number · budget: short</comment>
+  </data>
+  <data name="KeybindToggle" xml:space="preserve">
+    <value>Toggle</value>
+    <comment>surface: label · where: details drawer, mod key bindings · budget: short</comment>
+  </data>
+  <data name="KeybindToggleMod" xml:space="preserve">
+    <value>Toggle mod</value>
+    <comment>surface: label · where: details drawer, mod key bindings · budget: short</comment>
+  </data>
+  <data name="Keybinds" xml:space="preserve">
+    <value>Key bindings</value>
+    <comment>surface: label · where: details drawer, mod key bindings · budget: short</comment>
   </data>
   <data name="DetailsTip" xml:space="preserve">
     <value>Details</value>
@@ -224,6 +308,14 @@
   <data name="GpuPromptOne" xml:space="preserve">
     <value>'{0}' requires GPU skinning to be enabled in your game files.</value>
     <comment>surface: confirmation · where: question when an added mod needs GPU skinning · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="GpuPromptOptionalMany" xml:space="preserve">
+    <value>These {0} mods work with GPU skinning on or off — {1}.</value>
+    <comment>surface: confirmation · where: import prompt for mods with optional GPU skinning · params: {0}=count of mods, two or more; {1}=the quoted mod names · budget: paragraph</comment>
+  </data>
+  <data name="GpuPromptOptionalOne" xml:space="preserve">
+    <value>'{0}' supports GPU skinning and also works with it off.</value>
+    <comment>surface: confirmation · where: import prompt for a mod with optional GPU skinning · params: {0}=mod name · budget: sentence</comment>
   </data>
   <data name="GpuPromptQuestion" xml:space="preserve">
     <value>{0} Turn it on now?</value>
@@ -639,11 +731,11 @@ Picked: {1}</value>
     <comment>surface: title · where: Settings window · budget: short</comment>
   </data>
   <data name="ShowWarningsHint" xml:space="preserve">
-    <value>Mod conflicts and unknown entries, for a few seconds after the game starts and after each F10. They go to d3d11_log.txt either way.</value>
+    <value>When off, informational messages still appear. Warnings and errors still go to d3d11_log.txt.</value>
     <comment>surface: note · where: Settings window, 3DMigoto card switch explanation · budget: paragraph</comment>
   </data>
   <data name="ShowWarningsLabel" xml:space="preserve">
-    <value>Show 3DMigoto's warnings on screen</value>
+    <value>Show warnings and errors in game</value>
     <comment>surface: label · where: Settings window, 3DMigoto card switch · budget: short</comment>
   </data>
   <data name="SortActiveFirst" xml:space="preserve">

@@ -19,10 +19,9 @@ public sealed record HostSettings
     /// Numpad 0 HUD toggle, while costing the same at runtime — the bundled build runs 0 as 2.</summary>
     public bool HuntingHud { get; init; }
 
-    /// <summary>3DMigoto's ini-parser warnings on the overlay (<c>[Logging] show_warnings</c>): a hash two
-    /// mods both claim, an entry the parser doesn't know. The shipped ini's <c>[Present]</c> window keeps
-    /// overlay text on screen only for the first seconds after each load, and its <c>log_level</c> writes
-    /// the warnings to <c>d3d11_log.txt</c> whether or not they show.</summary>
+    /// <summary>The bundled host displays warnings and errors together when
+    /// <c>[Logging] show_warnings</c> is on. Informational notices are independent, and
+    /// <c>log_level</c> controls the log file separately.</summary>
     public bool ShowWarnings { get; init; } = true;
 
     /// <summary>The hunting HUD's extra detail (<c>[Hunting] verbose_overlay</c>): hashes and draw counts

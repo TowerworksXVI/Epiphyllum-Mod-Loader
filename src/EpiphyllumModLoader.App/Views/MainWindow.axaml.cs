@@ -72,14 +72,14 @@ public partial class MainWindow : Window
             await vm.ImportFilesAsync(paths, skipAsk ? _ => Task.FromResult(true) : AskReplace, AskGpuSkinning);
     }
 
-    /// <summary>The question asked when mods need GPU skinning and it is off.</summary>
-    private Task<GpuSkinningChoice> AskGpuSkinning(IReadOnlyList<string> names) => GpuSkinningPrompt.Show(this, names);
+    /// <summary>The question asked when mods can use GPU skinning and it is off.</summary>
+    private Task<GpuSkinningChoice> AskGpuSkinning(GpuSkinningRequest request) => GpuSkinningPrompt.Show(this, request);
 
     /// <summary>The status bar's GPU skinning warning: ask the same question about the active mods that need it.</summary>
     private async void OnGpuWarning(object? sender, RoutedEventArgs e)
     {
         if (DataContext is not MainWindowViewModel vm || vm.ActiveGpuModNames is not { Count: > 0 } names) return;
-        await vm.ApplyGpuSkinningChoiceAsync(await AskGpuSkinning(names));
+        await vm.ApplyGpuSkinningChoiceAsync(await AskGpuSkinning(new(names, Array.Empty<string>())));
     }
 
     /// <summary>The one question before a batch import replaces mods already in the library.</summary>
@@ -172,6 +172,15 @@ public partial class MainWindow : Window
     {
         if (DataContext is MainWindowViewModel vm && (sender as Control)?.DataContext is ModCardVm card)
             vm.ShowDetails(card);
+    }
+
+    private async void OnChangeKeybind(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainWindowViewModel vm || vm.IsBusy ||
+            sender is not Button { DataContext: KeybindRow row } || !row.Binding.CanChange) return;
+        var dialog = new KeybindWindow(row, vm);
+        if (await dialog.ShowDialog<string?>(this) is { } shortcut)
+            await vm.ChangeKeybindAsync(row, shortcut);
     }
 
     private void OnCloseDetails(object? sender, RoutedEventArgs e)

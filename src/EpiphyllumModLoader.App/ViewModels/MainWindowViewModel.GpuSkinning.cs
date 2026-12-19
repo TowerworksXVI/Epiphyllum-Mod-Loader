@@ -4,15 +4,32 @@ using System.Linq;
 using System.Threading.Tasks;
 using EpiphyllumModLoader.Core;
 using EpiphyllumModLoader.Core.Text;
+using EpiphyllumModLoader.Core.Library;
 
 namespace EpiphyllumModLoader.App.ViewModels;
 
-/// <summary>The answers to the question asked when a mod needs GPU skinning and it is off.</summary>
+/// <summary>The answers to the question asked when GPU skinning is off.</summary>
 public enum GpuSkinningChoice { TurnOn, NotNow, DontAskAgain }
 
+/// <summary>One question per import, keeping the two groups separate even in a mixed batch.</summary>
+public sealed record GpuSkinningRequest(IReadOnlyList<string> Required, IReadOnlyList<string> Optional)
+{
+    internal static GpuSkinningRequest? ForImport(IEnumerable<LibraryEntry> added, GpuSkinningState state)
+    {
+        if (state != GpuSkinningState.Off) return null;
+        var required = new List<string>();
+        var optional = new List<string>();
+        foreach (var mod in added)
+        {
+            if (mod.RequiresGpuSkinning) required.Add(mod.Name);
+            else if (mod.SupportsGpuSkinning) optional.Add(mod.Name);
+        }
+        return required.Count + optional.Count == 0 ? null : new(required, optional);
+    }
+}
+
 /// <summary>
-/// The game's GPU skinning setting, which mods marked <c>requires_gpu_skinning</c> in their sidecar need on.
-/// Adding such a mod while it is off asks once; while any active mod needs it and it is off, the status bar
+/// Adding a mod that can use GPU skinning asks once if it is off. While any active mod needs it and it is off, the status bar
 /// says so and clicking that asks again. "Don't ask again" ends both, for players who manage the setting some
 /// other way; a marked mod's details drawer keeps its own line either way. Separately, the first launch that
 /// finds it off asks once, so players learn about it before they add such a mod.
@@ -34,7 +51,7 @@ public sealed partial class MainWindowViewModel
         }
     }
 
-    /// <summary>Whether Epiphyllum Mod Loader asks when an added mod needs GPU skinning.</summary>
+    /// <summary>Whether Epiphyllum Mod Loader asks when an added mod can use GPU skinning.</summary>
     public bool AskGpuSkinning => _settings.AskGpuSkinning;
 
     /// <summary>What Epiphyllum Mod Loader last set GPU skinning to, or null if it never has.</summary>
@@ -70,14 +87,11 @@ public sealed partial class MainWindowViewModel
     /// <summary>The names to ask about when the status-bar warning is clicked.</summary>
     public IReadOnlyList<string> ActiveGpuModNames => ActiveGpuMods.Select(c => c.Name).ToList();
 
-    /// <summary>After an add: the names of the mods just added or replaced that need GPU skinning, when it is
-    /// off and the user still wants to be asked. Empty when there is nothing to ask.</summary>
-    private IReadOnlyList<string> GpuModsToAskAbout(IEnumerable<Core.Library.LibraryEntry> added)
+    private GpuSkinningRequest? GpuModsToAskAbout(IEnumerable<LibraryEntry> added)
     {
-        if (!_settings.AskGpuSkinning) return Array.Empty<string>();
+        if (!_settings.AskGpuSkinning) return null;
         RefreshGpuSkinning();
-        if (GpuSkinning.State != GpuSkinningState.Off) return Array.Empty<string>();
-        return added.Where(e => e.RequiresGpuSkinning).Select(e => e.Name).ToList();
+        return GpuSkinningRequest.ForImport(added, GpuSkinning.State);
     }
 
     /// <summary>Act on the answer to the GPU skinning question.</summary>
@@ -132,7 +146,7 @@ public sealed partial class MainWindowViewModel
         }
     }
 
-    /// <summary>Remember whether to ask when an added mod needs GPU skinning.</summary>
+    /// <summary>Remember whether to ask when an added mod can use GPU skinning.</summary>
     public void SetAskGpuSkinning(bool ask)
     {
         if (_settings.AskGpuSkinning == ask) return;

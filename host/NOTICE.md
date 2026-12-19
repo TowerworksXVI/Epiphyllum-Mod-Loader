@@ -6,7 +6,7 @@ the in-game key list are Epiphyllum Mod Loader's own. Nothing is linked into the
 | File | Source | License |
 |---|---|---|
 | `3DMigoto Loader.exe` | `3Dmigoto-1.3.16.zip` (`loader\x64\`), <https://github.com/bo3b/3Dmigoto> release 1.3.16 | GPL-3 (bo3b, DarkStarSword et al.) |
-| `d3d11.dll` | `XXMI-PACKAGE-v1.4.5.zip`, <https://github.com/SpectrumQT/XXMI-Libs-Package> release v1.4.5 (a maintained 3Dmigoto build; source <https://github.com/SpectrumQT/3Dmigoto>) | GPL-3 |
+| `d3d11.dll` | `XXMI-PACKAGE-v1.4.6.zip`, <https://github.com/SpectrumQT/XXMI-Libs-Package> release v1.4.6 (a maintained 3Dmigoto build; source <https://github.com/SpectrumQT/3Dmigoto>) | GPL-3 |
 | `d3dcompiler_47.dll` | Same XXMI package. Microsoft "Direct3D HLSL Compiler for Redistribution" 10.0.22621.3233, Authenticode-signed | Microsoft redistributable terms — **not** GPL |
 | `vcomp140.dll` | Microsoft C/C++ OpenMP Runtime 14.51.36247.0, a file of the Microsoft Visual C++ Redistributable (x64), Authenticode-signed. `d3d11.dll` imports it | Microsoft redistributable terms — **not** GPL |
 | `d3dx.ini` | Written for Epiphyllum Mod Loader, using 3DMigoto's documented keys | GPL-3 |
@@ -17,11 +17,11 @@ SHA-256 of the shipped files, and of the release zips they were taken from:
 
 ```
 f53f13e2aa476c1afcadf1fb47d35f2e9ee6b805ff57c78a2dd5468de7b036ca  3DMigoto Loader.exe
-7d8b4bcba846a1883758a085c5e1190dcc1f6235bdb9d557b03adfcd703f9764  d3d11.dll
+096d4aa5e097fe51ae2b5abbef2b0e7e6b2caa726eed4eec0becf664580ab460  d3d11.dll
 86110ac1986ff0e4f35e1a797a3ede99233c4a5bd12edacc6dd45750e22b4171  d3dcompiler_47.dll
 95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf  vcomp140.dll
 1e097eaed99270f2444e3a70eff68194b751f6be19d0edadc40a780074152558  3Dmigoto-1.3.16.zip
-6e57b6e71ad41f7761bc2634ec6b8068f1254c00dedd4cca79c1cd57c6fdafea  XXMI-PACKAGE-v1.4.5.zip (GitHub-published digest)
+fccb47a158094b1653e912ac8f198cacdbf99525bdf393e67aab6cd1f129bd99  XXMI-PACKAGE-v1.4.6.zip (GitHub-published digest)
 ```
 
 These are the files as released. **Settings → 3DMigoto build → Update** in the app replaces

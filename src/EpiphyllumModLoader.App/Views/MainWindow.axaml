@@ -25,6 +25,14 @@
       <Setter Property="Foreground" Value="{StaticResource HudAccentBrush}" />
     </Style>
 
+    <Style Selector="TextBlock.keybind">
+      <Setter Property="Foreground" Value="{StaticResource HudTextBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.keybind.shared">
+      <Setter Property="Foreground" Value="#FFAC66" />
+    </Style>
+
     <!-- shared pulsing throbber dot (a background import/toggle, or a launch stage, in flight) -->
     <Style Selector="TextBlock.pulse">
       <Setter Property="Foreground" Value="{StaticResource HudAccentBrush}" />
@@ -233,6 +241,33 @@
                            IsVisible="{Binding !DetailsCard.HasPreview}" />
               </Panel>
             </Border>
+
+            <StackPanel IsVisible="{Binding HasKeybinds}" Spacing="5">
+              <TextBlock Text="{x:Static t:Strings.Keybinds}" FontWeight="SemiBold"
+                         Foreground="{StaticResource HudTextBrush}" />
+              <ItemsControl ItemsSource="{Binding Keybinds}" IsEnabled="{Binding !IsBusy}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:KeybindRow">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" Margin="0,2">
+                      <Button Click="OnChangeKeybind" ToolTip.Tip="{Binding ChangeTip}"
+                              ToolTip.ShowOnDisabled="True" IsEnabled="{Binding Binding.CanChange}" HorizontalAlignment="Left"
+                              Padding="8,2" MinWidth="35" HorizontalContentAlignment="Center">
+                        <TextBlock Text="{Binding Keys}" Classes="keybind" Classes.shared="{Binding IsShared}"
+                                   TextWrapping="Wrap" FontSize="13" />
+                      </Button>
+                      <TextBlock Grid.Column="1" Text="{Binding Action}" FontSize="12" Margin="8,0,0,0"
+                                 MaxWidth="170" TextWrapping="Wrap" TextAlignment="Right"
+                                 Foreground="{StaticResource HudSubtextBrush}" VerticalAlignment="Center" />
+                      <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding SharedWith}"
+                                 IsVisible="{Binding IsShared}" FontSize="11" TextWrapping="Wrap"
+                                 Foreground="{StaticResource HudSubtextBrush}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Text="{x:Static t:Strings.KeybindIncomplete}" IsVisible="{Binding KeybindsIncomplete}"
+                         TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource HudAmberBrush}" />
+            </StackPanel>
 
             <TextBlock Text="{Binding DetailsCard.Description}" TextWrapping="Wrap" FontSize="12"
                        Foreground="{StaticResource HudTextBrush}" IsVisible="{Binding DetailsCard.HasDescription}" />

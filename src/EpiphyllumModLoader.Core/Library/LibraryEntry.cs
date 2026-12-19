@@ -39,6 +39,9 @@ public sealed class LibraryEntry
     /// mod's ini text shows it.</summary>
     public bool RequiresGpuSkinning { get; set; }
 
+    /// <summary>Offer GPU skinning on import without warning when it stays off.</summary>
+    public bool SupportsGpuSkinning { get; set; }
+
     /// <summary>The mod's folder in the host's mods tree — the name of which carries its on/off state.</summary>
     public string ModDir { get; set; } = "";
 

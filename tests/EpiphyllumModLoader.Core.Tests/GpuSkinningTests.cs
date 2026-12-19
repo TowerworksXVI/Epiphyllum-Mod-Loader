@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Text;
+using EpiphyllumModLoader.App.ViewModels;
+using EpiphyllumModLoader.App.Views;
 using EpiphyllumModLoader.Core.Library;
 using EpiphyllumModLoader.Core.Tests.Support;
 using Xunit;
@@ -189,6 +191,61 @@ public class GpuSkinningTests
         string dir = ModWith(t, "jacket", sidecar, ("mod.ini", ResizingIni));
 
         Assert.Equal(expected, ModLibrary.FromFolder("jacket", dir).RequiresGpuSkinning);
+    }
+
+    [Theory]
+    [InlineData("""{ "supports_gpu_skinning": true }""", false, true)]
+    [InlineData("""{ "requires_gpu_skinning": false, "supports_gpu_skinning": true }""", false, true)]
+    [InlineData("""{ "requires_gpu_skinning": true, "supports_gpu_skinning": true }""", true, false)]
+    [InlineData("""{ "supports_gpu_skinning": false }""", false, false)]
+    public void Explicit_markers_decide_even_when_the_ini_contains_a_skinning_pass(
+        string sidecar, bool required, bool optional)
+    {
+        using var t = new TempDir();
+        var entry = ModLibrary.FromFolder("jacket", ModWith(t, "jacket", sidecar, ("mod.ini", ResizingIni)));
+        Assert.Equal(required, entry.RequiresGpuSkinning);
+        Assert.Equal(optional, entry.SupportsGpuSkinning);
+    }
+
+    [Fact]
+    public void An_optional_mod_prompts_only_when_off_and_stays_optional_after_activation()
+    {
+        using var t = new TempDir();
+        string dir = ModWith(t, "coat", """{ "supports_gpu_skinning": true }""", ("mod.ini", ResizingIni));
+        string library = t.At("library");
+        var imported = new ModImporter(library).Import(dir);
+        Assert.True(imported.Accepted);
+        var added = new[] { imported.Entry! };
+        Assert.Null(GpuSkinningRequest.ForImport(added, GpuSkinningState.On));
+        Assert.Null(GpuSkinningRequest.ForImport(added, GpuSkinningState.Unknown));
+        var request = GpuSkinningRequest.ForImport(added, GpuSkinningState.Off)!;
+        Assert.Empty(request.Required);
+        Assert.Equal("coat", Assert.Single(request.Optional));
+        Assert.Equal(App.Strings.GpuPromptOptionalOne("coat"), GpuSkinningPrompt.Describe(request));
+
+        new ModLibrary(library).SetEnabled(imported.Key, true);
+        var active = Assert.Single(new ModLibrary(library).Cards());
+        Assert.True(active.Enabled);
+        Assert.True(active.SupportsGpuSkinning);
+        Assert.False(active.RequiresGpuSkinning);
+    }
+
+    [Fact]
+    public void A_mixed_import_asks_once_and_names_only_the_mods_that_need_or_support_the_setting()
+    {
+        var plain = new LibraryEntry { Name = "plain" };
+        Assert.Null(GpuSkinningRequest.ForImport(new[] { plain }, GpuSkinningState.Off));
+        var request = GpuSkinningRequest.ForImport(new[]
+        {
+            plain, new LibraryEntry { Name = "coat", SupportsGpuSkinning = true },
+            new LibraryEntry { Name = "boots", RequiresGpuSkinning = true },
+            new LibraryEntry { Name = "hat", SupportsGpuSkinning = true },
+        }, GpuSkinningState.Off)!;
+
+        Assert.Equal("boots", Assert.Single(request.Required));
+        Assert.Equal(new[] { "coat", "hat" }, request.Optional);
+        Assert.Equal(App.Strings.GpuPromptOne("boots") + "\n\n"
+            + App.Strings.GpuPromptOptionalMany(2, MainWindow.Quoted(request.Optional)), GpuSkinningPrompt.Describe(request));
     }
 
     [Theory]
