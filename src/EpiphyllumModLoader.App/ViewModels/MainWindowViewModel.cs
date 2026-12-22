@@ -66,8 +66,8 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// read-only card build. An import that never finished has no card to lose — the copy is thrown away and
     /// the library reads as it did before. Runs under the loader lock — recovery is a mutation. On lock
     /// contention we can't recover here, so rather than silently skip we surface a recovery-pending note: the
-    /// active operation that holds the lock runs recovery itself, and a later refresh/toggle re-runs this
-    /// prelude. Best-effort — a failure never blocks the window from opening.</summary>
+    /// active operation that holds the lock runs recovery itself, and Refresh re-runs this prelude.
+    /// Best-effort — a failure never blocks the window from opening.</summary>
     private void RecoverInterruptedLibrarySwap()
     {
         try
@@ -89,6 +89,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
                 _recoveryPending = true;
                 return;
             }
+            ClearRecoveryPending();
             new ModLibrary(MigotoHost.ModsDir).RecoverInterruptedSwaps();
         }
         catch { /* best-effort; the next locked mutation recovers too */ }
@@ -369,6 +370,28 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         else _datesSaveReported = false;
     }
 
+    /// <summary>Read the mod folder again, for mods copied into it, renamed or deleted outside the app.</summary>
+    public void Refresh()
+    {
+        if (IsBusy) return;
+        if (_recoveryPending) RecoverInterruptedLibrarySwap();
+        // Still pending means the notice saying so is up again, and it is the one to read. Said before the read,
+        // so a problem the read reports replaces it.
+        if (!_recoveryPending) ShowToast(Strings.RefreshedNotice);
+        ReconcileAndRefresh();
+    }
+
+    /// <summary>Open the mod folder in Explorer.</summary>
+    public void OpenModFolder()
+    {
+        try
+        {
+            using var _ = System.Diagnostics.Process.Start(
+                new System.Diagnostics.ProcessStartInfo(MigotoHost.ModsDir) { UseShellExecute = true });
+        }
+        catch (Exception e) { ReportError(Strings.OpenModFolderFailed(e.Message)); }
+    }
+
     /// <summary>Rebuild the card list from the library (the single read the UI renders).</summary>
     private void ReconcileAndRefresh()
     {
@@ -510,8 +533,8 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
                     if (o.Accepted)
                     {
                         (o.Replaced ? tally.Replaced : tally.Added).Add(o.Name ?? o.Key);
-                        if (o.Replaced) tally.ReplacedKeys.Add(o.Key);
-                        if (o.Entry is { } landed) tally.Landed.Add(landed);
+                        if (o.Replaced) tally.ReplacedKeys.AddRange(o.Landed.Select(m => m.Key));
+                        tally.Landed.AddRange(o.Landed);
                         // Benign but worth surfacing: files the extractor skipped for a disallowed extension.
                         if (o.Skipped.Count > 0)
                             tally.Notes.Add(Catalog.Plural(o.Skipped.Count,
@@ -552,14 +575,17 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             ReportError(WritabilityPreflight.IsDirWritable(_paths.DataDir, out _)
                 ? Strings.LockBusy
                 : DataDirUnwritable);
-        else if (_recoveryPending)
-        {
-            // The lock is free now — the startup "recovery pending" contention is over. This op runs recovery
-            // itself and reconciles after, so clear that stale notice.
-            _recoveryPending = false;
-            if (Notice == RecoveryPendingNotice) Notice = null;
-        }
+        else ClearRecoveryPending();
         return mutex;
+    }
+
+    /// <summary>The lock is free, so the startup contention is over and whoever took it runs recovery: drop the
+    /// notice that said to wait.</summary>
+    private void ClearRecoveryPending()
+    {
+        if (!_recoveryPending) return;
+        _recoveryPending = false;
+        if (Notice == RecoveryPendingNotice) Notice = null;
     }
 
     private static string? SummarizeImport(ImportTally t)

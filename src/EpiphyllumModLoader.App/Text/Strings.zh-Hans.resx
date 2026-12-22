@@ -454,6 +454,12 @@
   <data name="NotAGameInstall" xml:space="preserve">
     <value>不是少女前线2：追放的安装文件夹。{0}</value>
   </data>
+  <data name="OpenModFolderButton" xml:space="preserve">
+    <value>打开Mod文件夹</value>
+  </data>
+  <data name="OpenModFolderFailed" xml:space="preserve">
+    <value>无法打开Mod文件夹：{0}</value>
+  </data>
   <data name="OverlayInfoHint" xml:space="preserve">
     <value>HUD所选内容的哈希值和绘制次数。</value>
   </data>
@@ -501,7 +507,16 @@
     <value>“{0}”</value>
   </data>
   <data name="RecoveryPendingNotice" xml:space="preserve">
-    <value>另一个操作正在进行，刚添加的Mod可能暂时不会显示。请在其完成后重新打开昙花Mod加载器，或启用或禁用一个Mod来重新检查。</value>
+    <value>另一个操作正在进行，刚添加的Mod可能暂时不会显示。请在其完成后点击“刷新”。</value>
+  </data>
+  <data name="RefreshButton" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="RefreshedNotice" xml:space="preserve">
+    <value>Mod列表已刷新。</value>
+  </data>
+  <data name="RefreshTip" xml:space="preserve">
+    <value>显示Mod文件夹中的更改</value>
   </data>
   <data name="ReplaceBodyOne" xml:space="preserve">
     <value>用新版本替换“{0}”吗？它会保持现在的启用或禁用状态。</value>

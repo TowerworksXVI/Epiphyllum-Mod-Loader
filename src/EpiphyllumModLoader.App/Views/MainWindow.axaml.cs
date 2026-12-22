@@ -122,6 +122,11 @@ public partial class MainWindow : Window
             await vm.PasteModAsync(pasted.Name, pasted.Character, pasted.IniText, AskReplace, AskGpuSkinning);
     }
 
+    private void OnRefresh(object? sender, RoutedEventArgs e) => (DataContext as MainWindowViewModel)?.Refresh();
+
+    private void OnOpenModFolder(object? sender, RoutedEventArgs e) =>
+        (DataContext as MainWindowViewModel)?.OpenModFolder();
+
     /// <summary>Settings — language, game folder (re-pick, validated), 3DMigoto, its build, GPU skinning and
     /// diagnostics. Applies each change through the VM (which persists it and re-renders); the build card's
     /// Update runs through the VM while the window is still open.</summary>

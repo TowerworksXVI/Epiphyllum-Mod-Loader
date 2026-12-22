@@ -180,6 +180,9 @@
   <data name="HostUpdateUnpackFailed" xml:space="preserve">
     <value>无法更新3DMigoto：无法解压下载的文件。{0}未做任何更改。</value>
   </data>
+  <data name="ImportFolderHoldsOthers" xml:space="preserve">
+    <value>Mod库中的“{0}”文件夹里有要添加的文件夹中没有的Mod。请重命名要添加的文件夹，然后再次添加。</value>
+  </data>
   <data name="ImportFolderTooLarge" xml:space="preserve">
     <value>该文件夹中的Mod文件超过{0}MB。</value>
   </data>
@@ -191,6 +194,9 @@
   </data>
   <data name="ImportNameTaken" xml:space="preserve">
     <value>“{0}”已在你的Mod库中。</value>
+  </data>
+  <data name="ImportNoFiles" xml:space="preserve">
+    <value>其中没有Mod可用的文件。</value>
   </data>
   <data name="ImportNoUsableName" xml:space="preserve">
     <value>该Mod的文件夹没有可用的名称。</value>
@@ -206,6 +212,9 @@
   </data>
   <data name="LibraryDuplicateFolders" xml:space="preserve">
     <value>“{0}”对应{1}个文件夹；请只保留一个后重试：{2}</value>
+  </data>
+  <data name="LibraryFolderNameTaken" xml:space="preserve">
+    <value>已有名为“{0}”的文件夹。请重命名或删除其中一个，然后重试。</value>
   </data>
   <data name="LibraryNotInLibrary" xml:space="preserve">
     <value>不在Mod库中：{0}。{1}</value>

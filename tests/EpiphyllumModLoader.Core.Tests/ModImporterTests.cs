@@ -34,6 +34,13 @@ public class ModImporterTests
         return dir;
     }
 
+    /// <summary>A mod already in the library.</summary>
+    private static void ExistingMod(string dir)
+    {
+        Directory.CreateDirectory(dir);
+        File.WriteAllText(Path.Combine(dir, "mod.ini"), "[TextureOverride]");
+    }
+
     private static void MakeZip(string path, IEnumerable<(string Name, string Body)> entries)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
@@ -283,7 +290,7 @@ public class ModImporterTests
         // Identity ignores the prefix, so an enabled mod claims the name just as an off one does.
         using var t = new TempDir();
         string mods = ModsDir(t);
-        Directory.CreateDirectory(Path.Combine(mods, "Cool Jacket"));
+        ExistingMod(Path.Combine(mods, "Cool Jacket"));
 
         var outcome = new ModImporter(mods).Import(LooseMod(t, "Cool Jacket"));
 
@@ -316,8 +323,8 @@ public class ModImporterTests
     {
         using var t = new TempDir();
         string mods = ModsDir(t);
-        Directory.CreateDirectory(Path.Combine(mods, "Cool Jacket"));
-        Directory.CreateDirectory(Path.Combine(mods, "DISABLED_Cool Jacket"));
+        ExistingMod(Path.Combine(mods, "Cool Jacket"));
+        ExistingMod(Path.Combine(mods, "DISABLED_Cool Jacket"));
 
         var outcome = new ModImporter(mods).Import(LooseMod(t, "Cool Jacket"), replace: true);
 
@@ -385,7 +392,7 @@ public class ModImporterTests
     {
         using var t = new TempDir();
         var lib = new ModLibrary(ModsDir(t));
-        Directory.CreateDirectory(Path.Combine(lib.ModsDir, "DISABLED_DISABLED_jacket"));
+        ExistingMod(Path.Combine(lib.ModsDir, "DISABLED_DISABLED_jacket"));
 
         Assert.Equal("jacket", Assert.Single(lib.Cards()).Key);
     }

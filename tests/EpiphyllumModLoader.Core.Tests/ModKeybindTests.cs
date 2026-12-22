@@ -33,6 +33,7 @@ public class ModKeybindTests
     public void Alternates_and_reverse_cycles_come_from_enabled_ini_sections_only()
     {
         using var temp = new TempDir();
+        Write(temp, "First/mod.ini", "[Constants]");
         Write(temp, "First/maps/keys.ini", """
             [Constants]
             key = F1
@@ -129,6 +130,7 @@ public class ModKeybindTests
     public void Change_replaces_only_the_selected_reverse_key_and_preserves_the_file(string name)
     {
         using var temp = new TempDir();
+        Write(temp, "DISABLED_First/mod.ini", "[Constants]");
         string path = temp.At("DISABLED_First/nested/keys.ini");
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         const string ini = "; café\r\n[KeyCycle]\n  key = A\r\n  key = B\n\tBACK =  CTRL Q\t ; earlier\r\ntype=cycle";

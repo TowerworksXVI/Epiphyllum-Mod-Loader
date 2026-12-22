@@ -8,10 +8,10 @@ namespace EpiphyllumModLoader.Core.Library;
 
 /// <summary>
 /// The mod library, and the single view the UI renders. There is no index and no state file: the library IS
-/// the host's <c>Mods\</c> folder, one immediate subfolder per mod, and a mod's on/off state is its folder
-/// NAME — the host's ini excludes everything under the disabled prefix, so a rename is the whole toggle. That
-/// makes the filesystem the only authority: nothing can fall out of sync with it, and a mod dropped in by
-/// hand shows up like any other.
+/// the host's <c>Mods\</c> folder, one folder per mod, directly in it or inside folders that group mods
+/// (<see cref="ModFolders"/> has the rule), and a mod's on/off state is in the folder NAMES — the host's ini
+/// excludes everything under the disabled prefix, so a rename is the toggle. That makes the filesystem the only
+/// authority: nothing can fall out of sync with it, and a mod dropped in by hand shows up like any other.
 ///
 /// <para>Two folders whose names differ only by the prefix (or by case) claim one mod. Routing a toggle or a
 /// delete to an arbitrary one would act on a folder the card doesn't describe, so they are marked
@@ -71,25 +71,16 @@ public sealed class ModLibrary
     /// touched — this is strictly a read.</summary>
     public IReadOnlyList<LibraryEntry> Cards()
     {
-        var byKey = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-        foreach (var dir in EnumerateModDirs())
-        {
-            string key = KeyOf(Path.GetFileName(dir));
-            if (key.Length == 0) continue;                   // a folder named exactly the prefix names no mod
-            if (!byKey.TryGetValue(key, out var dirs)) byKey[key] = dirs = new List<string>();
-            dirs.Add(dir);
-        }
-
         var cards = new List<LibraryEntry>();
-        foreach (var (key, dirs) in byKey)
+        foreach (var claims in ModFolders.In(_modsDir).GroupBy(m => m.Key, StringComparer.OrdinalIgnoreCase))
         {
             // The first folder is the card's own; a second claiming the same key makes routing ambiguous, so
             // the card reports the hazard and names every folder rather than picking one by enumeration order.
-            var entry = FromFolder(key, dirs[0]);
-            if (dirs.Count > 1)
+            var entry = FromFolder(claims.First());
+            if (claims.Count() > 1)
             {
                 entry.Status = LibraryStatus.Duplicate;
-                entry.DuplicateFolders = dirs;
+                entry.DuplicateFolders = claims.Select(m => m.Dir).ToList();
             }
             cards.Add(entry);
         }
@@ -97,13 +88,13 @@ public sealed class ModLibrary
         return LibraryOrder.Sort(cards, e => e, LibrarySort.ActiveFirst);
     }
 
-    /// <summary>Build a card from one mod folder: its state from the folder name, its display metadata from
-    /// the mod's own sidecar when it ships one, else the folder name, and whether it needs GPU skinning from
+    /// <summary>Build a card from one mod folder: its state from the folder names, its display metadata from
+    /// the mod's own sidecar when it ships one, else its key (a grouped mod's path), and whether it needs GPU skinning from
     /// the sidecar's marker, else from its ini text.</summary>
-    internal static LibraryEntry FromFolder(string key, string modDir)
+    internal static LibraryEntry FromFolder(ModFolder mod)
     {
+        var (key, modDir, enabled) = mod;
         var meta = ModSidecar.Read(modDir);
-        bool enabled = !IsDisabled(Path.GetFileName(modDir));
 
         string preview = "";
         if (!string.IsNullOrEmpty(meta?.Preview))
@@ -135,18 +126,6 @@ public sealed class ModLibrary
 
     private static string? Trimmed(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
-    /// <summary>The immediate mod folders — strictly READ-ONLY. Skips every <c>.</c>-prefixed folder: an
-    /// imported mod can never be named that (the importer strips leading dots), so a dot-folder here belongs
-    /// to some tool rather than to a mod. Never mutates the filesystem, so a lock-free read cannot disturb an
-    /// import running under the lock.</summary>
-    internal IEnumerable<string> EnumerateModDirs()
-    {
-        if (!Directory.Exists(_modsDir)) yield break;
-        foreach (var dir in Directory.GetDirectories(_modsDir))
-            if (!Path.GetFileName(dir).StartsWith('.'))
-                yield return dir;
-    }
-
     /// <summary>Discard whatever a crash-interrupted import left staged — the mutating prelude every locked
     /// library op shares. Exposed so a front-end can run it as a startup prelude BEFORE the first read-only
     /// <see cref="Cards"/> build. Callers MUST hold the loader lock — recovery is a mutation.</summary>
@@ -163,10 +142,11 @@ public sealed class ModLibrary
         public bool Ok => Outcome is ToggleOutcome.Changed or ToggleOutcome.AlreadySet;
     }
 
-    /// <summary>Turn a mod on or off by renaming its folder into or out of the disabled prefix. The rename is
-    /// a single same-directory move, so there is no half-toggled state to recover from: it either happened or
-    /// it didn't. A rename that fails is <b>reported</b>, never swallowed — the next <see cref="Cards"/> shows
-    /// the state that actually holds. Run under the loader lock, off the UI thread.</summary>
+    /// <summary>Turn a mod on or off by renaming its folder into or out of the disabled prefix; no other mod
+    /// changes state. That is one same-directory move, unless a folder grouping the mod is itself off (see
+    /// <see cref="RenamesToTurnOn"/>). A rename that fails is <b>reported</b>, never swallowed — the next
+    /// <see cref="Cards"/> shows the state that actually holds. Run under the loader lock, off the UI
+    /// thread.</summary>
     public ToggleResult SetEnabled(string key, bool enabled)
     {
         // Under the loader lock: clear anything an interrupted import left staged, so a crashed session's
@@ -180,17 +160,51 @@ public sealed class ModLibrary
         if (matches.Count > 1)
             return new ToggleResult(ToggleOutcome.Duplicate, DuplicateDetail(key, matches));
 
-        string current = matches[0];
-        string name = Path.GetFileName(current);
-        if (!IsDisabled(name) == enabled) return new ToggleResult(ToggleOutcome.AlreadySet, null);
+        var mod = matches[0];
+        if (mod.Enabled == enabled) return new ToggleResult(ToggleOutcome.AlreadySet, null);
 
-        string target = Path.Combine(_modsDir, FolderNameFor(KeyOf(name), enabled));
-        try { Directory.Move(current, target); }
+        var renames = (enabled ? RenamesToTurnOn(mod) : new[] { (Dir: mod.Dir, Enabled: false) })
+            .Select(r => (From: r.Dir, To: Path.Combine(Path.GetDirectoryName(r.Dir)!,
+                FolderNameFor(KeyOf(Path.GetFileName(r.Dir)), r.Enabled))))
+            .ToList();
+
+        // Checked before the first rename, so a name that is taken leaves every folder as it was.
+        foreach (var (_, to) in renames)
+            if (Directory.Exists(to))
+                return new ToggleResult(ToggleOutcome.RenameFailed,
+                    CoreStrings.LibraryFolderNameTaken(Path.GetFileName(to)));
+
+        try { foreach (var (from, to) in renames) Directory.Move(from, to); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             return new ToggleResult(ToggleOutcome.RenameFailed, e.Message + Apply.GameBusy.SteerFor(e));
         }
         return new ToggleResult(ToggleOutcome.Changed, null);
+    }
+
+    /// <summary>The renames that turn <paramref name="mod"/> on, in order. The host skips everything in a
+    /// disabled folder, so a folder grouping the mod that is off has to come on too, and the other mods that
+    /// only it keeps off are first given the prefix themselves. The outermost folder is renamed last: until
+    /// then all of them are still off, so stopping partway turns nothing on.</summary>
+    private IEnumerable<(string Dir, bool Enabled)> RenamesToTurnOn(ModFolder mod)
+    {
+        var opened = DisabledPartsOf(mod.Dir);
+        foreach (var other in ModFolders.In(_modsDir))
+        {
+            if (other.Enabled || other.Dir == mod.Dir) continue;
+            if (DisabledPartsOf(other.Dir).All(opened.Contains)) yield return (other.Dir, false);
+        }
+        foreach (string dir in opened) yield return (dir, true);   // innermost first, so each path still holds
+    }
+
+    /// <summary>The folders the host skips on the way to <paramref name="dir"/>, itself included, innermost
+    /// first.</summary>
+    private List<string> DisabledPartsOf(string dir)
+    {
+        var parts = new List<string>();
+        for (string? d = dir; d is not null && d.Length > _modsDir.Length; d = Path.GetDirectoryName(d))
+            if (IsDisabled(Path.GetFileName(d))) parts.Add(d);
+        return parts;
     }
 
     // ----------------------------------------------------------------- remove
@@ -204,7 +218,7 @@ public sealed class ModLibrary
         public bool Ok => Outcome == RemoveOutcome.Removed;
     }
 
-    /// <summary>Delete a mod's folder. A delete that fails is <b>reported</b>, never swallowed: the card
+    /// <summary>Delete a mod's folder, never a folder that groups it. A delete that fails is <b>reported</b>, never swallowed: the card
     /// legitimately reappears on the next <see cref="Cards"/>, which is the truthful outcome. Run under the
     /// loader lock, off the UI thread.</summary>
     public RemoveResult Remove(string key)
@@ -218,7 +232,7 @@ public sealed class ModLibrary
         if (matches.Count > 1)
             return new RemoveResult(RemoveOutcome.Duplicate, DuplicateDetail(key, matches));
 
-        try { Directory.Delete(matches[0], recursive: true); }
+        try { Directory.Delete(matches[0].Dir, recursive: true); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             return new RemoveResult(RemoveOutcome.DeleteFailed, e.Message + Apply.GameBusy.SteerFor(e));
@@ -230,12 +244,12 @@ public sealed class ModLibrary
 
     /// <summary>Every folder claiming <paramref name="key"/> — never one picked arbitrarily. More than one is
     /// the ambiguity both mutating ops refuse on.</summary>
-    internal List<string> FoldersFor(string key) =>
-        EnumerateModDirs().Where(d => KeyMatch.Matches(key, KeyOf(Path.GetFileName(d)))).ToList();
+    private List<ModFolder> FoldersFor(string key) =>
+        ModFolders.In(_modsDir).Where(m => KeyMatch.Matches(key, m.Key)).ToList();
 
     private IEnumerable<string> AllKeys() =>
-        EnumerateModDirs().Select(d => KeyOf(Path.GetFileName(d))).Where(k => k.Length > 0).Distinct();
+        ModFolders.In(_modsDir).Select(m => m.Key).Distinct();
 
-    private static string DuplicateDetail(string key, IReadOnlyList<string> matches) =>
-        CoreStrings.LibraryDuplicateFolders(key, matches.Count, string.Join(", ", matches));
+    private static string DuplicateDetail(string key, IReadOnlyList<ModFolder> matches) =>
+        CoreStrings.LibraryDuplicateFolders(key, matches.Count, string.Join(", ", matches.Select(m => m.Dir)));
 }

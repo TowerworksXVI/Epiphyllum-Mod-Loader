@@ -22,21 +22,19 @@ namespace EpiphyllumModLoader.Core.Library;
 /// existing folder may be a different author's mod under the same name, and only the user can say which one
 /// to keep. Without that, the import is refused with <see cref="ImportOutcome.NameTaken"/> set, so a
 /// front-end can ask and import again. A replace keeps the old mod's on/off state.</para>
+///
+/// <para>One dropped folder can group several mods (see <see cref="ModFolders"/>). It is imported and replaced
+/// whole, and replaces a folder already there only when it brings a copy of every mod that one holds.</para>
 /// </summary>
 public sealed class ModImporter
 {
     private readonly string _modsDir;
-    private readonly ModLibrary _library;
 
     /// <summary>Import into the bundled host's mods folder — the real-use constructor.</summary>
     public ModImporter() : this(MigotoHost.ModsDir) { }
 
     /// <summary>Import into an explicit mods folder — the seam the tests drive against a temp dir.</summary>
-    public ModImporter(string modsDir)
-    {
-        _modsDir = modsDir;
-        _library = new ModLibrary(modsDir);
-    }
+    public ModImporter(string modsDir) => _modsDir = modsDir;
 
     /// <summary>The result of importing one mod: accepted (added to the library, off) or refused, with the
     /// reasons to show the user either way, and the entries the import gate skipped (surfaced, not silently
@@ -54,6 +52,10 @@ public sealed class ModImporter
 
         /// <summary>Accepted by replacing the mod that had this name.</summary>
         public bool Replaced { get; init; }
+
+        /// <summary>The library's entry for every mod that landed: one, unless the import grouped several.
+        /// Empty when it was refused.</summary>
+        public IReadOnlyList<LibraryEntry> Landed { get; init; } = Array.Empty<LibraryEntry>();
     }
 
     /// <summary>
@@ -229,23 +231,40 @@ public sealed class ModImporter
         if (key.Length == 0)
             return Reject(key, new[] { CoreStrings.ImportNoUsableName }, skipped);
 
-        var taken = _library.FoldersFor(key);
+        var incoming = ModFolders.Under(srcDir, out bool hasFiles);
+        if (!hasFiles) return Reject(key, new[] { CoreStrings.ImportNoFiles }, skipped);
+
+        var taken = ModFolders.TopLevel(_modsDir)
+            .Where(d => KeyMatch.Matches(key, ModLibrary.KeyOf(Path.GetFileName(d)))).ToList();
         if (taken.Count > 1)
             return Reject(key, new[]
             {
                 CoreStrings.ImportNameInLibraryMany(key, taken.Count),
             }, skipped);
-        if (taken.Count == 1 && !replace)
-            return Reject(key, new[] { CoreStrings.ImportNameTaken(key) }, skipped) with { NameTaken = true };
+
+        string? old = taken.Count == 1 ? taken[0] : null;
+        bool replaced = false;
+        IReadOnlyList<ModFolder> grouped = Array.Empty<ModFolder>();
+        if (old is not null)
+        {
+            // A folder with nothing in it, such as one whose last mod was deleted, holds no mod to replace.
+            var held = ModFolders.Under(old, out replaced);
+            grouped = held.Where(m => m.Key.Length > 0).ToList();
+            if (grouped.Any(h => !incoming.Any(m => KeyMatch.Matches(h.Key, m.Key))))
+                return Reject(key, new[] { CoreStrings.ImportFolderHoldsOthers(key) }, skipped);
+            if (replaced && !replace)
+                return Reject(key, new[] { CoreStrings.ImportNameTaken(key) }, skipped) with { NameTaken = true };
+        }
 
         // A replace keeps the old mod's on/off state; a new mod lands off.
-        bool enabled = taken.Count == 1 && !ModLibrary.IsDisabled(Path.GetFileName(taken[0]));
+        bool enabled = replaced && !ModLibrary.IsDisabled(Path.GetFileName(old!));
         string destName = ModLibrary.FolderNameFor(key, enabled);
         string dest;
         try
         {
-            dest = taken.Count == 1
-                ? LibrarySwap.Replace(_modsDir, srcDir, taken[0], destName)
+            if (grouped.Count > 0) CarryStates(grouped, incoming);
+            dest = old is not null
+                ? LibrarySwap.Replace(_modsDir, srcDir, old, destName)
                 : LibrarySwap.Commit(_modsDir, srcDir, destName);
         }
         catch (InvalidOperationException e) { return Reject(key, new[] { e.Message }, skipped); }
@@ -254,10 +273,27 @@ public sealed class ModImporter
             return Reject(key, new[] { e.Message + Apply.GameBusy.SteerFor(e) }, skipped);
         }
 
-        return new ImportOutcome(true, key, Array.Empty<string>(), ModLibrary.FromFolder(key, dest), skipped)
+        return new ImportOutcome(true, key, Array.Empty<string>(),
+            ModLibrary.FromFolder(new ModFolder(key, dest, enabled)), skipped)
         {
-            Replaced = taken.Count == 1,
+            Replaced = replaced,
+            Landed = ModFolders.InTopLevel(dest).Select(ModLibrary.FromFolder).ToList(),
         };
+    }
+
+    /// <summary>Name the staged mods of a grouping folder for the states the ones they replace are in; a mod
+    /// the old folder didn't have is off.</summary>
+    private static void CarryStates(IReadOnlyList<ModFolder> held, IReadOnlyList<ModFolder> incoming)
+    {
+        foreach (var mod in incoming)
+        {
+            string name = Path.GetFileName(mod.Dir);
+            bool on = held.Any(h => h.Enabled && KeyMatch.Matches(h.Key, mod.Key));
+            if (ModLibrary.IsDisabled(name) != on) continue;
+            string target = Path.Combine(Path.GetDirectoryName(mod.Dir)!,
+                ModLibrary.FolderNameFor(ModLibrary.KeyOf(name), on));
+            if (!Directory.Exists(target)) Directory.Move(mod.Dir, target);
+        }
     }
 
     private static ImportOutcome Reject(string key, IReadOnlyList<string> issues,

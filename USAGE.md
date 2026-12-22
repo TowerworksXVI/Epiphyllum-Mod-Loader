@@ -36,6 +36,14 @@ downloaded holds one folder with everything inside it, drop the zip and Epiphyll
 
 The mod appears as a card, **off**. Nothing has changed in the game yet.
 
+You can also copy mods into `3dmigoto\Mods\` yourself. **Open mod folder** opens it, and **Refresh**
+shows what you changed there. A mod copied in by hand is on unless its folder name starts with
+`DISABLED`; press F10 if the game is already running.
+
+Mods can be sorted into folders of your own, such as `3dmigoto\Mods\Winter\Jacket`. The first folder
+down that has an `.ini` or `.json` file in it is the mod, and everything inside it belongs to that
+mod. A mod that doesn't come with a name is listed by its path, `Winter/Jacket`.
+
 If what you have is ini text rather than a folder, such as a hide override posted in a thread, use
 **Paste mod…**: give it a name, optionally the character it changes, paste the text, and **Add**.
 
@@ -57,6 +65,10 @@ Click **Activate** on the card. The badge flips to active.
 Behind the scenes this renames the mod's folder: 3DMigoto skips any folder whose name starts with
 `DISABLED`, and Epiphyllum Mod Loader turns a mod off by adding `DISABLED_` to its name. You can see it for yourself
 with **ⓘ → Reveal folder**.
+
+A mod in a folder of your own is switched by itself. If that whole folder is off, as in
+`DISABLED_Winter`, activating one mod in it takes the prefix off the folder and puts it on each of the
+other mods, so they stay off.
 
 Only run one mod per character at a time. Two mods that replace the same meshes will fight, and
 neither Epiphyllum Mod Loader nor 3DMigoto picks a winner.
@@ -122,6 +134,10 @@ nothing. A mod that needs GPU skinning says so in its **ⓘ** drawer while the s
 update can turn the setting off; if you had turned it on in Epiphyllum Mod Loader, Epiphyllum Mod Loader turns it on again
 when it next starts or launches the game.
 
+**A mod you copied into the mod folder isn't listed.**
+Click **Refresh**. If it still isn't there, look at the folder above it: when that one has an `.ini` or
+`.json` file of its own, it is listed as one mod with everything inside it.
+
 **A mod won't switch on or off.**
 The message says what the file system refused. If it mentions the game holding the files, close the
 game and try again.
@@ -143,8 +159,8 @@ game Epiphyllum Mod Loader launched still running.
 
 **Two cards for the same mod, marked as a duplicate.**
 Two folders in `3dmigoto\Mods\` claim the same name — usually one active and one `DISABLED_` copy
-left by hand. Epiphyllum Mod Loader will not guess which you meant. Open `3dmigoto\Mods\` and delete the one you do
-not want.
+left by hand. Epiphyllum Mod Loader will not guess which you meant. Click **Open mod folder**, delete the one you do
+not want, then click **Refresh**.
 
 ## Updating 3DMigoto
 

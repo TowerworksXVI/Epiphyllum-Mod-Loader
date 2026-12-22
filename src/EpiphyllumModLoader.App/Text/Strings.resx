@@ -601,6 +601,14 @@
     <value>Not a GF2 install. {0}</value>
     <comment>surface: error · where: toast, after Locate game picked a wrong folder · params: {0}=why the folder was refused · budget: sentence</comment>
   </data>
+  <data name="OpenModFolderButton" xml:space="preserve">
+    <value>Open mod folder</value>
+    <comment>surface: button · where: main window, library heading row, opens the Mods folder in Explorer · budget: short</comment>
+  </data>
+  <data name="OpenModFolderFailed" xml:space="preserve">
+    <value>Couldn't open the mod folder: {0}</value>
+    <comment>surface: error · where: toast, after Open mod folder failed · params: {0}=the system's reason, a sentence · budget: sentence</comment>
+  </data>
   <data name="OverlayInfoHint" xml:space="preserve">
     <value>Hashes and draw counts for what the HUD has selected.</value>
     <comment>surface: note · where: Settings window, 3DMigoto card switch explanation · budget: sentence</comment>
@@ -663,8 +671,20 @@ Picked: {1}</value>
     <comment>surface: label · where: a mod name inside a sentence · params: {0}=mod name · budget: short</comment>
   </data>
   <data name="RecoveryPendingNotice" xml:space="preserve">
-    <value>Another operation is in progress, so a just-added mod may not appear yet. Reopen Epiphyllum Mod Loader once it finishes, or activate/deactivate a mod to re-check.</value>
+    <value>Another operation is in progress, so a just-added mod may not appear yet. Click Refresh once it finishes.</value>
     <comment>surface: note · where: toast at startup, when another operation holds the library · budget: paragraph</comment>
+  </data>
+  <data name="RefreshButton" xml:space="preserve">
+    <value>Refresh</value>
+    <comment>surface: button · where: main window, library heading row · budget: short</comment>
+  </data>
+  <data name="RefreshedNotice" xml:space="preserve">
+    <value>Mod list refreshed.</value>
+    <comment>surface: note · where: toast, after Refresh · budget: short</comment>
+  </data>
+  <data name="RefreshTip" xml:space="preserve">
+    <value>Show changes made in the mod folder</value>
+    <comment>surface: tooltip · where: main window, Refresh button · budget: short</comment>
   </data>
   <data name="ReplaceBodyOne" xml:space="preserve">
     <value>Replace '{0}' with the new version? It stays on or off as it is now.</value>

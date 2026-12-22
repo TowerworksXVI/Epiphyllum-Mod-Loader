@@ -117,15 +117,19 @@
           </Grid>
         </Border>
 
-        <!-- "Your mods" header · Add · Paste -->
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*,Auto,Auto" Margin="0,0,0,8">
+        <!-- "Your mods" header · Refresh · Open mod folder, for the list as it is · then Add · Paste, for more -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto" Margin="0,0,0,8">
           <TextBlock Grid.Column="0" Text="{x:Static t:Strings.LibraryTitle}" FontSize="15" FontWeight="SemiBold"
                      VerticalAlignment="Center" Foreground="{StaticResource HudTextBrush}" />
-          <TextBlock Grid.Column="1" Classes="pulse" Text="{x:Static t:Strings.WorkingIndicator}" Margin="12,0,0,0"
+          <Button Grid.Column="1" Content="{x:Static t:Strings.RefreshButton}" Click="OnRefresh" IsEnabled="{Binding !IsBusy}"
+                  Margin="16,0,0,0" ToolTip.Tip="{x:Static t:Strings.RefreshTip}" />
+          <Button Grid.Column="2" Content="{x:Static t:Strings.OpenModFolderButton}" Click="OnOpenModFolder"
+                  Margin="8,0,0,0" />
+          <TextBlock Grid.Column="3" Classes="pulse" Text="{x:Static t:Strings.WorkingIndicator}" Margin="12,0,0,0"
                      IsVisible="{Binding IsBusy}" />
-          <Button Grid.Column="3" Content="{x:Static t:Strings.AddModButton}" Click="OnBrowse" IsEnabled="{Binding CanAddMod}"
+          <Button Grid.Column="5" Content="{x:Static t:Strings.AddModButton}" Click="OnBrowse" IsEnabled="{Binding CanAddMod}"
                   Classes="primary" />
-          <Button Grid.Column="4" Content="{x:Static t:Strings.PasteModButton}" Click="OnPasteMod" IsEnabled="{Binding CanAddMod}"
+          <Button Grid.Column="6" Content="{x:Static t:Strings.PasteModButton}" Click="OnPasteMod" IsEnabled="{Binding CanAddMod}"
                   Margin="8,0,0,0" ToolTip.Tip="{x:Static t:Strings.PasteModTip}" />
         </Grid>
 
@@ -170,7 +174,7 @@
 
                     <StackPanel Margin="10,8" Spacing="2">
                       <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
-                                 Foreground="{StaticResource HudTextBrush}" />
+                                 ToolTip.Tip="{Binding Name}" Foreground="{StaticResource HudTextBrush}" />
                       <TextBlock Text="{Binding Subtitle}" FontSize="11" TextTrimming="CharacterEllipsis"
                                  Foreground="{StaticResource HudAmberBrush}" />
                       <TextBlock Text="{Binding DuplicateLine}" FontSize="11" TextWrapping="Wrap"

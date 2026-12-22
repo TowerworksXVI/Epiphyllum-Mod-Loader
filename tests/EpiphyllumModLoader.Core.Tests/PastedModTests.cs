@@ -66,6 +66,7 @@ public class PastedModTests
         using var t = new TempDir();
         string mods = t.At("3dmigoto/Mods");
         Directory.CreateDirectory(Path.Combine(mods, "Hair hide"));
+        File.WriteAllText(Path.Combine(mods, "Hair hide", "mod.ini"), Hide);
 
         var outcome = new ModImporter(mods).Import(PastedMod.Write(t.At("paste"), "Hair hide", Hide, null));
 

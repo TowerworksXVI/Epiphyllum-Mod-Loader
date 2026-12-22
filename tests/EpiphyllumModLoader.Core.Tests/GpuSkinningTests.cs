@@ -178,7 +178,7 @@ public class GpuSkinningTests
         using var t = new TempDir();
         string dir = ModWith(t, "jacket", sidecar, ("mod.ini", PlainIni));
 
-        Assert.Equal(expected, ModLibrary.FromFolder("jacket", dir).RequiresGpuSkinning);
+        Assert.Equal(expected, ModLibrary.FromFolder(new("jacket", dir, true)).RequiresGpuSkinning);
     }
 
     [Theory]
@@ -190,7 +190,7 @@ public class GpuSkinningTests
         using var t = new TempDir();
         string dir = ModWith(t, "jacket", sidecar, ("mod.ini", ResizingIni));
 
-        Assert.Equal(expected, ModLibrary.FromFolder("jacket", dir).RequiresGpuSkinning);
+        Assert.Equal(expected, ModLibrary.FromFolder(new("jacket", dir, true)).RequiresGpuSkinning);
     }
 
     [Theory]
@@ -202,7 +202,7 @@ public class GpuSkinningTests
         string sidecar, bool required, bool optional)
     {
         using var t = new TempDir();
-        var entry = ModLibrary.FromFolder("jacket", ModWith(t, "jacket", sidecar, ("mod.ini", ResizingIni)));
+        var entry = ModLibrary.FromFolder(new("jacket", ModWith(t, "jacket", sidecar, ("mod.ini", ResizingIni)), true));
         Assert.Equal(required, entry.RequiresGpuSkinning);
         Assert.Equal(optional, entry.SupportsGpuSkinning);
     }

@@ -300,6 +300,10 @@ public static class Strings
     public static string NoPreview => Catalog.Get(Rm, nameof(NoPreview));
     /// <summary>error · toast, after Locate game picked a wrong folder · "Not a GF2 install. {0}" · {0}=why the folder was refused</summary>
     public static string NotAGameInstall(object? whyTheFolderWasRefused) => Catalog.Format(Rm, nameof(NotAGameInstall), whyTheFolderWasRefused);
+    /// <summary>button · main window, library heading row, opens the Mods folder in Explorer · "Open mod folder"</summary>
+    public static string OpenModFolderButton => Catalog.Get(Rm, nameof(OpenModFolderButton));
+    /// <summary>error · toast, after Open mod folder failed · "Couldn't open the mod folder: {0}" · {0}=the system's reason, a sentence</summary>
+    public static string OpenModFolderFailed(object? theSystemSReasonASentence) => Catalog.Format(Rm, nameof(OpenModFolderFailed), theSystemSReasonASentence);
     /// <summary>note · Settings window, 3DMigoto card switch explanation · "Hashes and draw counts for what the HUD has selected."</summary>
     public static string OverlayInfoHint => Catalog.Get(Rm, nameof(OverlayInfoHint));
     /// <summary>label · Settings window, 3DMigoto card switch · "Show extra detail on the hunting HUD"</summary>
@@ -330,8 +334,14 @@ public static class Strings
     public static string PickedFolder(object? whyTheFolderWasRefused, object? theFolderPicked) => Catalog.Format(Rm, nameof(PickedFolder), whyTheFolderWasRefused, theFolderPicked);
     /// <summary>label · a mod name inside a sentence · "'{0}'" · {0}=mod name</summary>
     public static string QuotedName(object? modName) => Catalog.Format(Rm, nameof(QuotedName), modName);
-    /// <summary>note · toast at startup, when another operation holds the library · "Another operation is in progress, so a just-added mod may not appear yet. Reopen Epiphyllum Mod Loader once it finishes, or activate/deactivate a mod to re-check."</summary>
+    /// <summary>note · toast at startup, when another operation holds the library · "Another operation is in progress, so a just-added mod may not appear yet. Click Refresh once it finishes."</summary>
     public static string RecoveryPendingNotice => Catalog.Get(Rm, nameof(RecoveryPendingNotice));
+    /// <summary>button · main window, library heading row · "Refresh"</summary>
+    public static string RefreshButton => Catalog.Get(Rm, nameof(RefreshButton));
+    /// <summary>tooltip · main window, Refresh button · "Show changes made in the mod folder"</summary>
+    public static string RefreshTip => Catalog.Get(Rm, nameof(RefreshTip));
+    /// <summary>note · toast, after Refresh · "Mod list refreshed."</summary>
+    public static string RefreshedNotice => Catalog.Get(Rm, nameof(RefreshedNotice));
     /// <summary>confirmation · confirmation before adding replaces one mod · "Replace '{0}' with the new version? It stays on or off as it is now." · {0}=mod name</summary>
     public static string ReplaceBodyOne(object? modName) => Catalog.Format(Rm, nameof(ReplaceBodyOne), modName);
     /// <summary>confirmation · confirmation before adding replaces several mods · "Replace {0} mods with their new versions? {1} each stay on or off as they are now." · {0}=count of mods, two or more; {1}=the quoted mod names</summary>

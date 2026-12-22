@@ -118,6 +118,8 @@ public static class CoreStrings
     public static string HostUpdateStopped => Catalog.Get(Rm, nameof(HostUpdateStopped));
     /// <summary>error · Settings window, 3DMigoto build card, after an update failed · "Couldn't update 3DMigoto: couldn't unpack the download. {0} Nothing was changed." · {0}=the system's reason</summary>
     public static string HostUpdateUnpackFailed(object? theSystemSReason) => Catalog.Format(Rm, nameof(HostUpdateUnpackFailed), theSystemSReason);
+    /// <summary>error · toast, why a mod was not added, after its name · "the library folder '{0}' holds mods this one doesn't. Rename the folder you're adding, then add it again." · {0}=folder name</summary>
+    public static string ImportFolderHoldsOthers(object? folderName) => Catalog.Format(Rm, nameof(ImportFolderHoldsOthers), folderName);
     /// <summary>error · toast, why a mod was not added, after its name · "that folder holds more than {0} MB of mod files." · {0}=size limit in megabytes</summary>
     public static string ImportFolderTooLarge(object? sizeLimitInMegabytes) => Catalog.Format(Rm, nameof(ImportFolderTooLarge), sizeLimitInMegabytes);
     /// <summary>error · toast, why a mod was not added, after its name · "that folder holds more than {0} files and folders." · {0}=entry limit</summary>
@@ -126,6 +128,8 @@ public static class CoreStrings
     public static string ImportNameInLibraryMany(object? modName, object? countOfCopiesTwoOrMore) => Catalog.Format(Rm, nameof(ImportNameInLibraryMany), modName, countOfCopiesTwoOrMore);
     /// <summary>error · why a mod was not added, when its name is taken · "'{0}' is already in your library." · {0}=mod name</summary>
     public static string ImportNameTaken(object? modName) => Catalog.Format(Rm, nameof(ImportNameTaken), modName);
+    /// <summary>error · toast, why a mod was not added, after its name · "it has no files a mod can use."</summary>
+    public static string ImportNoFiles => Catalog.Get(Rm, nameof(ImportNoFiles));
     /// <summary>error · toast, why a mod was not added, after its name · "that mod's folder has no usable name."</summary>
     public static string ImportNoUsableName => Catalog.Get(Rm, nameof(ImportNoUsableName));
     /// <summary>error · toast, why a mod was not added, after its name · "there's nothing at that path to import."</summary>
@@ -136,6 +140,8 @@ public static class CoreStrings
     public static string LaunchDirectNote => Catalog.Get(Rm, nameof(LaunchDirectNote));
     /// <summary>error · toast, why a toggle or delete failed, after the failure · "'{0}' maps to {1} folders; delete all but one, then retry: {2}" · {0}=mod name; {1}=count of folders, two or more; {2}=the folders, comma-separated</summary>
     public static string LibraryDuplicateFolders(object? modName, object? countOfFoldersTwoOrMore, object? theFoldersCommaSeparated) => Catalog.Format(Rm, nameof(LibraryDuplicateFolders), modName, countOfFoldersTwoOrMore, theFoldersCommaSeparated);
+    /// <summary>error · toast, why a toggle failed, after the failure · "A folder named '{0}' is already there. Rename or delete one of the two, then try again." · {0}=folder name</summary>
+    public static string LibraryFolderNameTaken(object? folderName) => Catalog.Format(Rm, nameof(LibraryFolderNameTaken), folderName);
     /// <summary>error · toast, why a toggle or delete failed, after the failure · "not in the library: {0}.{1}" · {0}=mod name; {1}=a did-you-mean sentence or nothing</summary>
     public static string LibraryNotInLibrary(object? modName, object? aDidYouMeanSentenceOrNothing) => Catalog.Format(Rm, nameof(LibraryNotInLibrary), modName, aDidYouMeanSentenceOrNothing);
     /// <summary>error · Settings window game folder error, and the toast after Locate game · "That folder doesn't exist. Pick the folder holding GF2_Exilium.exe."</summary>

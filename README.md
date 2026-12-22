@@ -28,6 +28,9 @@ New mods start **off**, so nothing changes in game until you switch them on. If 
 name is already in the library, Epiphyllum Mod Loader asks before replacing it with the new version, and the new
 version keeps the old one's on/off state. Hold Shift while dropping to replace without being asked.
 
+You can also copy mods into the mod folder yourself, sorted into folders of your own if you like:
+**Open mod folder** opens it, and **Refresh** shows what changed there.
+
 ### Switch it on
 
 **Activate** turns a mod on; **Deactivate** turns it off. A mod that's off has `DISABLED_` in front
@@ -82,7 +85,7 @@ mods are kept. See [Updating 3DMigoto](USAGE.md#updating-3dmigoto).
 ### Mod metadata
 
 A mod can include a `gf2mod.json` beside its `mod.ini`, and Epiphyllum Mod Loader shows what it says. Every field is
-optional; a mod without one is listed by its folder name.
+optional; a mod without one is listed by its folder name, or by its path when it is inside a folder of your own.
 
 ```json
 {

@@ -236,6 +236,10 @@
     <value>Couldn't update 3DMigoto: couldn't unpack the download. {0} Nothing was changed.</value>
     <comment>surface: error · where: Settings window, 3DMigoto build card, after an update failed · params: {0}=the system's reason · budget: paragraph</comment>
   </data>
+  <data name="ImportFolderHoldsOthers" xml:space="preserve">
+    <value>the library folder '{0}' holds mods this one doesn't. Rename the folder you're adding, then add it again.</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=folder name · budget: sentence</comment>
+  </data>
   <data name="ImportFolderTooLarge" xml:space="preserve">
     <value>that folder holds more than {0} MB of mod files.</value>
     <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=size limit in megabytes · budget: sentence</comment>
@@ -251,6 +255,10 @@
   <data name="ImportNameTaken" xml:space="preserve">
     <value>'{0}' is already in your library.</value>
     <comment>surface: error · where: why a mod was not added, when its name is taken · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="ImportNoFiles" xml:space="preserve">
+    <value>it has no files a mod can use.</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · budget: sentence</comment>
   </data>
   <data name="ImportNoUsableName" xml:space="preserve">
     <value>that mod's folder has no usable name.</value>
@@ -271,6 +279,10 @@
   <data name="LibraryDuplicateFolders" xml:space="preserve">
     <value>'{0}' maps to {1} folders; delete all but one, then retry: {2}</value>
     <comment>surface: error · where: toast, why a toggle or delete failed, after the failure · params: {0}=mod name; {1}=count of folders, two or more; {2}=the folders, comma-separated · budget: paragraph</comment>
+  </data>
+  <data name="LibraryFolderNameTaken" xml:space="preserve">
+    <value>A folder named '{0}' is already there. Rename or delete one of the two, then try again.</value>
+    <comment>surface: error · where: toast, why a toggle failed, after the failure · params: {0}=folder name · budget: sentence</comment>
   </data>
   <data name="LibraryNotInLibrary" xml:space="preserve">
     <value>not in the library: {0}.{1}</value>
